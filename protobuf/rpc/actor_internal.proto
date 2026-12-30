@@ -1,0 +1,448 @@
+syntax = "proto3";
+
+package simplegoactor.rpc;
+
+option go_package = "simplegoactor/server/common/proto/rpcpb";
+
+import "rpc/game_rpc.proto";
+
+// ==================== SessionActor 内部消息 ====================
+
+// 客户端 WebSocket 建连初始化会话
+message SessionConnectedAsk {
+  int64 sessionId = 1;   // 会话唯一 ID
+  string remoteAddr = 2; // 客户端 IP 地址
+}
+message SessionConnectedAnswer {
+  bool ok = 1; // 是否成功
+}
+
+// 会话收到客户端上行解密帧并按登录态路由分发
+message SessionRecvClientMsgAsk {
+  int32 msgId = 1; // clientpb.MsgId
+  int32 seq = 2;   // 请求序号
+  bytes body = 3;  // 消息体字节
+}
+message SessionRecvClientMsgAnswer {
+  bool ok = 1; // 是否受理
+}
+
+// 向客户端 WebSocket 连接加密发送下行协议帧
+message SessionSendMsgAsk {
+  int32 msgId = 1; // clientpb.MsgId
+  int32 seq = 2;   // 请求序号（推送为 0）
+  bytes body = 3;  // 序列化字节
+}
+message SessionSendMsgAnswer {
+  bool ok = 1; // 是否发送成功
+}
+
+// 客户端 WebSocket 断连清理会话并通知账号/玩家离线
+message SessionDisconnectedAsk {
+  string reason = 1; // 断开原因
+}
+message SessionDisconnectedAnswer {
+  bool ok = 1; // 是否完成
+}
+
+// 顶号互踢或管理踢人后下发登出原因并强制关闭连接
+message SessionForceCloseAsk {
+  int32 logoutReason = 1; // clientpb.LogoutReason
+  string message = 2;     // 提示说明
+}
+message SessionForceCloseAnswer {
+  bool ok = 1; // 是否完成
+}
+
+// 会话心跳超时周期巡检
+message SessionHeartbeatTickAsk {
+}
+message SessionHeartbeatTickAnswer {
+  bool ok = 1; // 是否完成
+}
+
+// 优雅停服关闭 SessionActor
+message SessionShutdownAsk {
+}
+message SessionShutdownAnswer {
+  bool ok = 1; // 是否完成
+}
+
+// ==================== AccountActor 内部消息 ====================
+
+// 账号串行鉴权、跨 Game 顶号互踢与加载角色（LoginType + LoginName + Token）
+message AccountLoginInternalAsk {
+  int64 sessionId = 1;  // 请求会话 ID
+  int32 loginType = 2;  // clientpb.LoginType
+  string loginName = 3; // 登录账号名
+  string token = 4;     // Portal 签发短期票据
+  string clientIp = 5;  // 客户端 IP
+}
+message AccountLoginInternalAnswer {
+  bool ok = 1;             // 是否成功
+  int32 code = 2;          // clientpb.ErrorCode
+  bool needCreateRole = 3; // true=尚未创角
+  int64 playerId = 4;      // 玩家 ID（未创角为 0）
+  string accountKey = 5;   // 全局账号键
+  bytes briefRaw = 6;      // 序列化 clientpb.PlayerBrief
+}
+
+// 首次登录在账号下创建唯一 MMO 英雄角色
+message AccountCreateRoleInternalAsk {
+  int64 sessionId = 1;   // 会话 ID
+  string accountKey = 2; // 已认证账号键
+  string nickname = 3;   // 角色昵称
+  int32 heroId = 4;      // 初始英雄 ID（1..6）
+  string clientIp = 5;   // 客户端 IP
+}
+message AccountCreateRoleInternalAnswer {
+  bool ok = 1;        // 是否成功
+  int32 code = 2;     // clientpb.ErrorCode
+  int64 playerId = 3; // 新角色 ID
+  bytes briefRaw = 4; // 序列化 clientpb.PlayerBrief
+}
+
+// 跨 Game 节点顶号或管理踢下线驱逐旧会话
+message AccountKickInternalAsk {
+  int64 targetSessionId = 1; // 目标旧会话 ID（0 表示驱逐当前会话）
+  int32 logoutReason = 2;    // clientpb.LogoutReason
+  string message = 3;        // 提示文案
+}
+message AccountKickInternalAnswer {
+  bool ok = 1; // 是否完成
+}
+
+// 会话断开时同步通知账号解绑会话并触发玩家离线
+message AccountSessionClosedAsk {
+  int64 sessionId = 1; // 断开的会话 ID
+}
+message AccountSessionClosedAnswer {
+  bool ok = 1; // 是否完成
+}
+
+// 优雅停服关闭 AccountActor
+message AccountShutdownAsk {
+}
+message AccountShutdownAnswer {
+  bool ok = 1; // 是否完成
+}
+
+// ==================== PlayerActor 内部消息 ====================
+
+// 玩家上线加载主档并准备入图
+message PlayerOnlineAsk {
+  int64 sessionId = 1;   // 绑定会话 ID
+  string accountKey = 2; // 账号键
+  string clientIp = 3;   // 客户端 IP
+}
+message PlayerOnlineAnswer {
+  bool ok = 1;        // 是否成功
+  int32 code = 2;     // clientpb.ErrorCode
+  bytes briefRaw = 3; // 序列化 clientpb.PlayerBrief
+}
+
+// 玩家离线刷盘并离开当前 MapActor（导出持久化长效 Status）
+message PlayerOfflineAsk {
+  int64 sessionId = 1; // 离线会话 ID（幂等防误触新连接）
+}
+message PlayerOfflineAnswer {
+  bool ok = 1; // 是否完成
+}
+
+// 玩家周期脏数据自动落盘 Tick
+message PlayerFlushTickAsk {
+}
+message PlayerFlushTickAnswer {
+  bool ok = 1; // 是否完成
+}
+
+// 转发客户端业务请求至 PlayerActor 串行处理
+message PlayerClientRequestAsk {
+  int64 sessionId = 1; // 来源会话 ID
+  int32 msgId = 2;     // clientpb.MsgId
+  int32 seq = 3;       // 请求序号
+  bytes body = 4;      // 请求体序列化字节
+}
+message PlayerClientRequestAnswer {
+  bool ok = 1; // 是否已处理
+}
+
+// 向玩家当前绑定的在线会话转发下行推送消息
+message PlayerPushClientMsgAsk {
+  int32 msgId = 1; // clientpb.MsgId
+  bytes body = 2;  // 推送体序列化字节
+}
+message PlayerPushClientMsgAnswer {
+  bool pushed = 1; // 是否在线并推送成功
+}
+
+// MapActor 异步回报玩家战斗经验、击杀/阵亡统计与位置同步（严禁 MapActor 同步反调 PlayerActor）
+message PlayerSyncCombatProgressAsk {
+  int64 expGain = 1;           // 本次获得经验值
+  int32 pvpKillsDelta = 2;     // PVP 击杀增量
+  int32 pvpDeathsDelta = 3;    // 阵亡增量
+  int32 monsterKillsDelta = 4; // 击杀野怪增量
+  int32 mapId = 5;             // 最新地图 ID
+  string mapKey = 6;           // 最新 MapActor 键
+  float posX = 7;              // 最新坐标 X
+  float posY = 8;              // 最新坐标 Y
+  bytes savedStatusesJson = 9; // 可选持久化长效 Status JSON 快照
+}
+message PlayerSyncCombatProgressAnswer {
+  bool ok = 1; // 是否已受理
+}
+
+// MapActor 被管理员强制关闭时异步通知玩家切回主城
+message PlayerForceReturnCityAsk {
+  string fromMapKey = 1; // 原被关闭的地图键
+  string reason = 2;     // 原因说明
+}
+message PlayerForceReturnCityAnswer {
+  bool ok = 1; // 是否受理
+}
+
+// Insight 后台在线调整玩家等级、属性点、天赋点、英雄或强制传送
+message PlayerGmModifyGrowthAsk {
+  int32 levelDelta = 1;        // 等级增量
+  int32 attrPointsDelta = 2;   // 属性点增量
+  int32 talentPointsDelta = 3; // 天赋点增量
+  int32 switchHeroId = 4;      // 可选切换英雄（0 不变）
+  int32 teleportMapId = 5;     // 可选强制传送至指定地图（0 不变）
+  string operator = 6;         // 管理员账号
+  string reason = 7;           // 备注
+}
+message PlayerGmModifyGrowthAnswer {
+  bool ok = 1;                // 是否成功
+  string message = 2;         // 反馈说明
+  int32 newLevel = 3;         // 最新等级
+  int32 newAttrPoints = 4;    // 最新属性点
+  int32 newTalentPoints = 5;  // 最新天赋点
+  int32 newHeroId = 6;        // 最新英雄 ID
+  int32 newMapId = 7;         // 最新地图 ID
+}
+
+// 查询在线玩家实时内存摘要
+message PlayerGetSummaryAsk {
+}
+message PlayerGetSummaryAnswer {
+  bool ok = 1;                 // 是否加载成功
+  int64 playerId = 2;          // 玩家 ID
+  string accountKey = 3;       // 账号键
+  string nickname = 4;         // 昵称
+  int32 heroId = 5;            // 英雄 ID
+  int32 level = 6;             // 等级
+  int64 exp = 7;               // 经验
+  int32 freeAttrPoints = 8;    // 剩余属性点
+  int32 freeTalentPoints = 9;  // 剩余天赋点
+  int32 currentMapId = 10;     // 当前地图 ID
+  string currentMapKey = 11;   // 当前 MapActor 键
+  bool online = 12;            // 是否在线
+  int64 updatedAt = 13;        // 更新时间戳
+}
+
+// 优雅停服强制刷盘并退出 PlayerActor
+message PlayerShutdownAsk {
+}
+message PlayerShutdownAnswer {
+  bool ok = 1; // 是否完成
+}
+
+// ==================== MapActor 内部消息（每操作独立 Ask/Answer，零 OpType 大 switch） ====================
+
+// 玩家进入 MapActor 场景（由 PlayerActor 同步调用）
+message MapPlayerEnterAsk {
+  int64 playerId = 1;          // 玩家 ID
+  int64 sessionId = 2;         // 玩家当前在线会话 ID（供 MapActor 异步推帧）
+  string nickname = 3;         // 昵称
+  int32 heroId = 4;            // 英雄 ID
+  int32 level = 5;             // 等级
+  int32 mapId = 6;             // 地图模板 ID
+  bool isPrivate = 7;          // 是否私人房
+  string roomTitle = 8;        // 私人房标题
+  int64 creatorId = 9;         // 私人房房主 ID
+  float spawnX = 10;           // 指定出生/传送落点 X（<=0 使用默认出生点）
+  float spawnY = 11;           // 指定出生/传送落点 Y
+  int32 allocStrength = 12;    // 已分配力量点
+  int32 allocIntelligence = 13;// 已分配智力点
+  int32 allocAgility = 14;     // 已分配敏捷点
+  int32 allocVitality = 15;    // 已分配耐力点
+  repeated int32 learnedTalents = 16; // 当前英雄已解锁天赋 ID 列表
+  bytes savedStatusesJson = 17;// 持久化长效 Status JSON 快照
+}
+message MapPlayerEnterAnswer {
+  bool ok = 1;            // 是否成功进入
+  int32 errorCode = 2;    // 错误码
+  bytes enterRespRaw = 3; // 序列化 clientpb.MapEnterResp
+}
+
+// 玩家离开 MapActor 场景并导出持久化长效 Status 与坐标
+message MapPlayerLeaveAsk {
+  int64 playerId = 1; // 玩家 ID
+  string reason = 2;  // 离图原因（teleport / offline / switch）
+}
+message MapPlayerLeaveAnswer {
+  bool ok = 1;                 // 是否离开成功
+  float lastX = 2;             // 离图坐标 X
+  float lastY = 3;             // 离图坐标 Y
+  bytes savedStatusesJson = 4; // 导出的持久化长效 Status JSON
+}
+
+// 玩家在 MapActor 内移动输入
+message MapPlayerMoveAsk {
+  int64 playerId = 1; // 玩家 ID
+  float x = 2;        // 客户端上报坐标 X
+  float y = 3;        // 客户端上报坐标 Y
+  float dirX = 4;     // 移动方向向量 X
+  float dirY = 5;     // 移动方向向量 Y
+  float facing = 6;   // 朝向弧度
+}
+message MapPlayerMoveAnswer {
+  bool ok = 1;         // 是否受理
+  int32 errorCode = 2; // 错误码
+  float x = 3;         // 权威坐标 X
+  float y = 4;         // 权威坐标 Y
+}
+
+// 玩家在 MapActor 内释放 GAS 技能
+message MapCastAbilityAsk {
+  int64 playerId = 1;       // 玩家 ID
+  int32 abilityId = 2;      // 技能 ID
+  int32 targetEntityId = 3; // 可选目标实体 ID
+  float aimX = 4;           // 瞄准坐标 X
+  float aimY = 5;           // 瞄准坐标 Y
+  float dirX = 6;           // 施法方向 X
+  float dirY = 7;           // 施法方向 Y
+}
+message MapCastAbilityAnswer {
+  bool ok = 1;              // 是否激活成功
+  int32 errorCode = 2;      // 错误码
+  bytes castRespRaw = 3;    // 序列化 clientpb.MapCastAbilityResp
+}
+
+// 玩家主动取消当前正在执行的技能行为树
+message MapCancelAbilityAsk {
+  int64 playerId = 1; // 玩家 ID
+}
+message MapCancelAbilityAnswer {
+  bool ok = 1;         // 是否完成
+  int32 errorCode = 2; // 错误码
+}
+
+// 玩家阵亡复活
+message MapPlayerRespawnAsk {
+  int64 playerId = 1; // 玩家 ID
+}
+message MapPlayerRespawnAnswer {
+  bool ok = 1;             // 是否复活成功
+  int32 errorCode = 2;     // 错误码
+  bytes respawnRespRaw = 3;// 序列化 clientpb.MapRespawnResp
+}
+
+// 玩家在地图内实时同步英雄切换、等级成长、属性加点或天赋变更
+message MapPlayerSyncGrowthAsk {
+  int64 playerId = 1;          // 玩家 ID
+  int32 heroId = 2;            // 最新英雄 ID
+  int32 level = 3;             // 最新等级
+  int32 allocStrength = 4;     // 最新已分配力量
+  int32 allocIntelligence = 5; // 最新已分配智力
+  int32 allocAgility = 6;      // 最新已分配敏捷
+  int32 allocVitality = 7;     // 最新已分配耐力
+  repeated int32 learnedTalents = 8; // 最新已解锁天赋列表
+  bool heroChanged = 9;        // 是否发生了切换英雄（重建 6 技能并清理旧技能状态）
+}
+message MapPlayerSyncGrowthAnswer {
+  bool ok = 1;                         // 是否同步成功
+  repeated int32 activeAbilities = 2;  // 生效后的 6 槽技能 ID 列表
+}
+
+// 竞技场/私人房召唤或清空 AI 英雄陪练与野怪
+message MapSpawnUnitAsk {
+  int64 playerId = 1; // 发起者玩家 ID
+  string action = 2;  // spawn_ai_hero / spawn_monster / clear_ai / reset_monsters
+  int32 configId = 3; // heroId 或 monsterId
+  int32 camp = 4;     // 阵营
+  float x = 5;        // 可选坐标 X
+  float y = 6;        // 可选坐标 Y
+}
+message MapSpawnUnitAnswer {
+  bool ok = 1;          // 是否成功
+  int32 errorCode = 2;  // 错误码
+  int32 entityId = 3;   // 新生成实体 ID
+  int32 affectedCnt = 4;// 影响数量
+}
+
+// 切换 PVP 阵营
+message MapTogglePvpCampAsk {
+  int64 playerId = 1; // 玩家 ID
+  int32 camp = 2;     // 0自由 1红队 2蓝队
+}
+message MapTogglePvpCampAnswer {
+  bool ok = 1;         // 是否成功
+  int32 errorCode = 2; // 错误码
+  int32 camp = 3;      // 最新阵营
+}
+
+// 订阅或取消订阅 GAS 调试抽屉快照
+message MapGasDebugSubAsk {
+  int64 playerId = 1;       // 订阅玩家 ID
+  int32 targetEntityId = 2; // 目标实体 ID（0 取消）
+}
+message MapGasDebugSubAnswer {
+  bool ok = 1;         // 是否成功
+  int32 errorCode = 2; // 错误码
+  bytes snapRaw = 3;   // 序列化 clientpb.GasDebugSnapshot
+}
+
+// 地图内发送自由聊天
+message MapChatAsk {
+  int64 playerId = 1; // 发送者玩家 ID
+  string content = 2; // 聊天文本
+}
+message MapChatAnswer {
+  bool ok = 1;         // 是否成功
+  int32 errorCode = 2; // 错误码
+}
+
+// MapActor 20Hz（50ms）权威世界与 GAS 引擎 Tick
+message MapTickAsk {
+}
+message MapTickAnswer {
+  bool ok = 1; // 是否完成
+}
+
+// 查询单个 MapActor 运维监控摘要与实体列表
+message MapGetMonitorDetailAsk {
+  bool includeEntities = 1; // 是否返回全部实体列表
+}
+message MapGetMonitorDetailAnswer {
+  bool ok = 1;                          // 是否存在
+  GmActiveMapItem summary = 2;          // 地图摘要
+  repeated GmMapEntityItem entities = 3;// 实体列表
+}
+
+// 运维管理控制单个 MapActor（关闭私人房/清AI/重置野怪）
+message MapAdminControlAsk {
+  string action = 1;   // close_private / clear_ai / reset_monsters
+  string operator = 2; // 管理员账号
+  string reason = 3;   // 原因
+}
+message MapAdminControlAnswer {
+  bool ok = 1;        // 是否成功
+  string message = 2; // 反馈说明
+}
+
+// 优雅停服关闭 MapActor
+message MapShutdownAsk {
+}
+message MapShutdownAnswer {
+  bool ok = 1; // 是否完成
+}
+
+// ==================== Center Actor 优雅停服 ====================
+
+// 中心服 Actor 优雅停服关闭消息
+message CenterActorShutdownAsk {
+}
+message CenterActorShutdownAnswer {
+  bool ok = 1; // 是否完成
+}

@@ -1,0 +1,48 @@
+syntax = "proto3";
+
+package simplegoactor.client;
+
+option go_package = "simplegoactor/server/common/proto/clientpb";
+
+// 客户端与服务端统一业务封包（经 RSA/AES 加密帧传输）
+message ClientMsg {
+  int32 msgId = 1; // 消息ID（对应 enum MsgId）
+  int32 seq = 2;   // 请求序号（服务端主动推送时为 0）
+  bytes body = 3;  // 具体消息体 Protobuf 序列化字节
+}
+
+//////////下面是一些结构//////////
+
+// 登录类型枚举（无游客登录：仅账号输入登录 + 微信登录）
+enum LoginType {
+  LOGIN_TYPE_NONE = 0;  // 未指定
+  LOGIN_TYPE_DEBUG = 1; // 账号输入登录（直接输入自定义账号名登录）
+  LOGIN_TYPE_WX = 2;    // 微信 OAuth 登录（LoginName 为微信唯一 OpenID）
+}
+
+// 玩家简要档案信息（MMO 角色主档摘要）
+message PlayerBrief {
+  int64 playerId = 1;          // 玩家全局唯一数字ID（100001 起）
+  LoginType loginType = 2;     // 登录方式（Debug / Wx）
+  string loginName = 3;        // 登录账号名
+  string nickname = 4;         // 角色昵称
+  int32 heroId = 5;            // 当前英雄职业 ID（1狂战士 2元素法师 3暗影毒刃 4圣光牧师 5疾风游侠 6圣骑士）
+  int32 level = 6;             // 当前等级（1..30）
+  int64 exp = 7;               // 当前经验值
+  int32 freeAttrPoints = 8;    // 剩余未分配属性点
+  int32 freeTalentPoints = 9;  // 剩余未分配天赋点
+  int32 currentMapId = 10;     // 当前所在地图模板 ID（1001~1004）
+  string currentMapKey = 11;   // 当前所在 MapActor 唯一键（公共图如 "pub:1001:1"，私人房为 6 位房号）
+  int32 pvpKills = 12;         // 累计 PVP 击杀数
+  int32 pvpDeaths = 13;        // 累计阵亡数
+  int32 monsterKills = 14;     // 累计击杀野怪数
+  string clientIp = 15;        // 最近登录 IP
+}
+
+// 一级属性加点明细
+message AllocatedAttrs {
+  int32 strength = 1;     // 已分配力量点
+  int32 intelligence = 2; // 已分配智力点
+  int32 agility = 3;      // 已分配敏捷点
+  int32 vitality = 4;     // 已分配耐力点
+}

@@ -1,0 +1,54 @@
+syntax = "proto3";
+
+package simplegoactor.client;
+
+option go_package = "simplegoactor/server/common/proto/clientpb";
+
+// 统一业务错误码（无通用 MsgErrorPush，全部由各 Resp.code 返回）
+enum ErrorCode {
+  OK = 0;                   // 成功
+  UNKNOWN = 1;              // 未知内部错误
+  INVALID_PARAM = 2;        // 参数非法
+  NOT_LOGGED_IN = 3;        // 未完成登录
+  SERVICE_UNAVAILABLE = 4;  // 远端服务暂不可用
+  CONFIG_NOT_FOUND = 5;     // 策划配置项不存在
+
+  ///////////////////////////账号、登录与创角（100 - 199）///////////////////////////
+  LOGIN_INVALID_ACCOUNT = 101;         // 账号名或登录类型不合法
+  LOGIN_TOKEN_INVALID = 102;           // Portal 签发的登录票据无效或已过期
+  LOGIN_ACCOUNT_BLOCKED = 103;         // 账号或设备已被封禁
+  LOGIN_ALREADY_ONLINE = 104;          // 当前会话已登录角色
+  LOGIN_NEED_CREATE_ROLE = 105;        // 账号尚未创建角色，请先完成创角
+  ROLE_ALREADY_EXISTS = 106;           // 该账号已创建过角色
+  ROLE_NICKNAME_INVALID = 107;         // 角色昵称长度不合法或包含非法字符
+
+  ///////////////////////////英雄、属性与天赋（200 - 299）///////////////////////////
+  HERO_NOT_FOUND = 201;                // 指定的英雄职业不存在
+  HERO_ATTR_POINTS_NOT_ENOUGH = 202;   // 剩余可分配属性点不足
+  HERO_TALENT_NOT_FOUND = 203;         // 天赋配置不存在或不属于当前英雄
+  HERO_TALENT_ALREADY_LEARNED = 204;   // 该天赋已学习
+  HERO_TALENT_POINTS_NOT_ENOUGH = 205; // 剩余天赋点不足
+
+  ///////////////////////////地图与传送（300 - 349）///////////////////////////
+  MAP_NOT_FOUND = 301;                 // 目标地图或私人演武房不存在
+  MAP_NOT_IN_MAP = 302;                // 角色当前不在任何地图场景中
+  MAP_PORTAL_TOO_FAR = 303;            // 距离传送阵过远
+  MAP_PRIVATE_FULL = 304;              // 私人演武房人数已满
+  MAP_SPAWN_NOT_ALLOWED = 305;         // 当前地图不允许召唤 AI 英雄或野怪
+
+  ///////////////////////////GAS 技能战斗校验（350 - 399）///////////////////////////
+  GAS_ABILITY_NOT_LEARNED = 351;       // 尚未学会该技能
+  GAS_ABILITY_DISABLED = 352;          // 该技能当前被禁用
+  GAS_ABILITY_IN_COOLDOWN = 353;       // 技能冷却中或充能不足
+  GAS_ABILITY_COST_NOT_ENOUGH = 354;   // 法力或生命消耗不足
+  GAS_CASTER_DEAD = 355;               // 角色已阵亡，请先复活
+  GAS_CASTER_STUNNED = 356;            // 处于眩晕状态，无法施放该技能
+  GAS_CASTER_SILENCED = 357;           // 处于沉默状态，无法施放该技能
+  GAS_CASTER_ROOTED = 358;             // 处于定身状态，无法移动
+  GAS_TARGET_OUT_OF_RANGE = 359;       // 目标超出技能施法射程
+  GAS_SAFE_ZONE_FORBIDDEN = 360;       // 安全区禁止攻击敌方目标
+  GAS_RESPAWN_NOT_READY = 361;         // 复活倒计时尚未结束
+
+  ///////////////////////////地图聊天（400 - 449）///////////////////////////
+  CHAT_CONTENT_INVALID = 401;          // 聊天文本为空或超出长度限制
+}

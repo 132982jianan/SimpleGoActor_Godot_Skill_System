@@ -1,0 +1,116 @@
+[
+  {
+    "id": 201,
+    "code": "flame_storm",
+    "name": "烈焰风暴",
+    "radius": 150,
+    "durationMs": 5000,
+    "triggerMode": "PERIODIC",
+    "armDelayMs": 0,
+    "periodicIntervalMs": 500,
+    "maxActivePerCaster": 2,
+    "targetSelectionMode": "ALL",
+    "targetCount": -1,
+    "targetFaction": "ENEMY",
+    "payloadStatusIds": [],
+    "payloadEffectIds": [
+      2005
+    ],
+    "cueId": "cue_field_fire"
+  },
+  {
+    "id": 202,
+    "code": "fireball_explosion_field",
+    "name": "爆裂余焰",
+    "radius": 110,
+    "durationMs": 3000,
+    "triggerMode": "PERIODIC",
+    "armDelayMs": 0,
+    "periodicIntervalMs": 600,
+    "maxActivePerCaster": 3,
+    "targetSelectionMode": "ALL",
+    "targetCount": -1,
+    "targetFaction": "ENEMY",
+    "payloadStatusIds": [],
+    "payloadEffectIds": [
+      2005
+    ],
+    "cueId": "cue_field_fire_small"
+  },
+  {
+    "id": 301,
+    "code": "smoke_zone",
+    "name": "暗影烟雾阵",
+    "radius": 150,
+    "durationMs": 4500,
+    "triggerMode": "ENTER_EXIT",
+    "armDelayMs": 0,
+    "periodicIntervalMs": 0,
+    "maxActivePerCaster": 2,
+    "targetSelectionMode": "ALL",
+    "targetCount": -1,
+    "targetFaction": "ENEMY",
+    "payloadStatusIds": [
+      302
+    ],
+    "payloadEffectIds": [],
+    "cueId": "cue_field_smoke"
+  },
+  {
+    "id": 401,
+    "code": "smite_circle",
+    "name": "惩戒法阵",
+    "radius": 170,
+    "durationMs": 4800,
+    "triggerMode": "PERIODIC",
+    "armDelayMs": 0,
+    "periodicIntervalMs": 800,
+    "maxActivePerCaster": 2,
+    "targetSelectionMode": "NEAREST",
+    "targetCount": 2,
+    "targetFaction": "ENEMY",
+    "payloadStatusIds": [],
+    "payloadEffectIds": [
+      4007
+    ],
+    "cueId": "cue_field_holy"
+  },
+  {
+    "id": 501,
+    "code": "frost_trap",
+    "name": "冰霜爆裂陷阱",
+    "radius": 70,
+    "durationMs": 15000,
+    "triggerMode": "TRAP",
+    "armDelayMs": 600,
+    "periodicIntervalMs": 0,
+    "maxActivePerCaster": 3,
+    "targetSelectionMode": "ALL",
+    "targetCount": -1,
+    "targetFaction": "ENEMY",
+    "payloadStatusIds": [],
+    "payloadEffectIds": [
+      5004
+    ],
+    "cueId": "cue_field_trap"
+  },
+  {
+    "id": 901,
+    "code": "spider_venom_pool",
+    "name": "蜘蛛毒沼",
+    "radius": 120,
+    "durationMs": 4000,
+    "triggerMode": "PERIODIC",
+    "armDelayMs": 0,
+    "periodicIntervalMs": 800,
+    "maxActivePerCaster": 2,
+    "targetSelectionMode": "ALL",
+    "targetCount": -1,
+    "targetFaction": "ENEMY",
+    "payloadStatusIds": [],
+    "payloadEffectIds": [
+      9004
+    ],
+    "cueId": "cue_field_poison"
+  }
+]

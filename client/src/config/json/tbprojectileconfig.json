@@ -1,0 +1,163 @@
+[
+  {
+    "id": 201,
+    "code": "fireball",
+    "name": "烈焰火球",
+    "speed": 560,
+    "radius": 18,
+    "maxLifetimeMs": 2200,
+    "movementStrategy": "LINEAR",
+    "homingTurnRate": 0,
+    "piercing": false,
+    "maxPierceCount": 0,
+    "impactStrategy": "DEFAULT",
+    "chainMaxBounces": 0,
+    "chainRadius": 0,
+    "chainDecayPct": 0,
+    "targetFaction": "ENEMY",
+    "payloadStatusIds": [
+      201
+    ],
+    "payloadEffectIds": [
+      2001
+    ],
+    "cueId": "cue_proj_fireball"
+  },
+  {
+    "id": 202,
+    "code": "arcane_missile",
+    "name": "追踪奥术飞弹",
+    "speed": 480,
+    "radius": 12,
+    "maxLifetimeMs": 2600,
+    "movementStrategy": "HOMING",
+    "homingTurnRate": 7,
+    "piercing": false,
+    "maxPierceCount": 0,
+    "impactStrategy": "DEFAULT",
+    "chainMaxBounces": 0,
+    "chainRadius": 0,
+    "chainDecayPct": 0,
+    "targetFaction": "ENEMY",
+    "payloadStatusIds": [],
+    "payloadEffectIds": [
+      2004
+    ],
+    "cueId": "cue_proj_arcane"
+  },
+  {
+    "id": 301,
+    "code": "poison_dart",
+    "name": "穿透毒镖",
+    "speed": 660,
+    "radius": 14,
+    "maxLifetimeMs": 1800,
+    "movementStrategy": "LINEAR",
+    "homingTurnRate": 0,
+    "piercing": true,
+    "maxPierceCount": 4,
+    "impactStrategy": "DEFAULT",
+    "chainMaxBounces": 0,
+    "chainRadius": 0,
+    "chainDecayPct": 0,
+    "targetFaction": "ENEMY",
+    "payloadStatusIds": [
+      301
+    ],
+    "payloadEffectIds": [
+      3007
+    ],
+    "cueId": "cue_proj_poison"
+  },
+  {
+    "id": 401,
+    "code": "holy_bolt",
+    "name": "圣光弹",
+    "speed": 560,
+    "radius": 16,
+    "maxLifetimeMs": 2200,
+    "movementStrategy": "LINEAR",
+    "homingTurnRate": 0,
+    "piercing": false,
+    "maxPierceCount": 0,
+    "impactStrategy": "DEFAULT",
+    "chainMaxBounces": 0,
+    "chainRadius": 0,
+    "chainDecayPct": 0,
+    "targetFaction": "ALL",
+    "payloadStatusIds": [],
+    "payloadEffectIds": [
+      4001,
+      4002
+    ],
+    "cueId": "cue_proj_holy"
+  },
+  {
+    "id": 501,
+    "code": "pierce_arrow",
+    "name": "穿云破甲箭",
+    "speed": 780,
+    "radius": 12,
+    "maxLifetimeMs": 1600,
+    "movementStrategy": "LINEAR",
+    "homingTurnRate": 0,
+    "piercing": true,
+    "maxPierceCount": 6,
+    "impactStrategy": "DEFAULT",
+    "chainMaxBounces": 0,
+    "chainRadius": 0,
+    "chainDecayPct": 0,
+    "targetFaction": "ENEMY",
+    "payloadStatusIds": [],
+    "payloadEffectIds": [
+      5001
+    ],
+    "cueId": "cue_proj_arrow"
+  },
+  {
+    "id": 502,
+    "code": "chain_arrow",
+    "name": "链式弹射箭",
+    "speed": 640,
+    "radius": 14,
+    "maxLifetimeMs": 2000,
+    "movementStrategy": "LINEAR",
+    "homingTurnRate": 0,
+    "piercing": false,
+    "maxPierceCount": 0,
+    "impactStrategy": "CHAIN",
+    "chainMaxBounces": 4,
+    "chainRadius": 240,
+    "chainDecayPct": 120,
+    "targetFaction": "ENEMY",
+    "payloadStatusIds": [],
+    "payloadEffectIds": [
+      5007
+    ],
+    "cueId": "cue_proj_chain"
+  },
+  {
+    "id": 901,
+    "code": "mon_fireball",
+    "name": "骷髅火球",
+    "speed": 420,
+    "radius": 16,
+    "maxLifetimeMs": 2400,
+    "movementStrategy": "LINEAR",
+    "homingTurnRate": 0,
+    "piercing": false,
+    "maxPierceCount": 0,
+    "impactStrategy": "DEFAULT",
+    "chainMaxBounces": 0,
+    "chainRadius": 0,
+    "chainDecayPct": 0,
+    "targetFaction": "ENEMY",
+    "payloadStatusIds": [
+      201
+    ],
+    "payloadEffectIds": [
+      9003
+    ],
+    "cueId": "cue_proj_fireball"
+  }
+]

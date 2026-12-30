@@ -1,0 +1,208 @@
+[
+  {
+    "id": "status",
+    "parentTagId": "",
+    "displayName": "状态根标签",
+    "mutuallyExclusiveTags": [],
+    "color": "#94a3b8"
+  },
+  {
+    "id": "status.buff",
+    "parentTagId": "status",
+    "displayName": "增益状态",
+    "mutuallyExclusiveTags": [],
+    "color": "#22c55e"
+  },
+  {
+    "id": "status.debuff",
+    "parentTagId": "status",
+    "displayName": "负面状态",
+    "mutuallyExclusiveTags": [],
+    "color": "#ef4444"
+  },
+  {
+    "id": "status.burn",
+    "parentTagId": "status.debuff",
+    "displayName": "灼烧",
+    "mutuallyExclusiveTags": [],
+    "color": "#f97316"
+  },
+  {
+    "id": "status.poison",
+    "parentTagId": "status.debuff",
+    "displayName": "中毒",
+    "mutuallyExclusiveTags": [],
+    "color": "#84cc16"
+  },
+  {
+    "id": "status.freeze",
+    "parentTagId": "status.debuff",
+    "displayName": "冰冻",
+    "mutuallyExclusiveTags": [],
+    "color": "#38bdf8"
+  },
+  {
+    "id": "status.slow",
+    "parentTagId": "status.debuff",
+    "displayName": "减速",
+    "mutuallyExclusiveTags": [],
+    "color": "#60a5fa"
+  },
+  {
+    "id": "status.grievous",
+    "parentTagId": "status.debuff",
+    "displayName": "重伤",
+    "mutuallyExclusiveTags": [],
+    "color": "#be123c"
+  },
+  {
+    "id": "status.blind",
+    "parentTagId": "status.debuff",
+    "displayName": "致盲",
+    "mutuallyExclusiveTags": [],
+    "color": "#6366f1"
+  },
+  {
+    "id": "status.vulnerable",
+    "parentTagId": "status.debuff",
+    "displayName": "易伤",
+    "mutuallyExclusiveTags": [],
+    "color": "#f43f5e"
+  },
+  {
+    "id": "state",
+    "parentTagId": "",
+    "displayName": "角色行为状态根标签",
+    "mutuallyExclusiveTags": [],
+    "color": "#cbd5e1"
+  },
+  {
+    "id": "state.control",
+    "parentTagId": "status.debuff",
+    "displayName": "硬控根标签",
+    "mutuallyExclusiveTags": [],
+    "color": "#dc2626"
+  },
+  {
+    "id": "state.stunned",
+    "parentTagId": "state.control",
+    "displayName": "眩晕",
+    "mutuallyExclusiveTags": [],
+    "color": "#facc15"
+  },
+  {
+    "id": "state.rooted",
+    "parentTagId": "state.control",
+    "displayName": "定身",
+    "mutuallyExclusiveTags": [],
+    "color": "#0ea5e9"
+  },
+  {
+    "id": "state.silenced",
+    "parentTagId": "state.control",
+    "displayName": "沉默",
+    "mutuallyExclusiveTags": [],
+    "color": "#a855f7"
+  },
+  {
+    "id": "state.taunted",
+    "parentTagId": "state.control",
+    "displayName": "嘲讽",
+    "mutuallyExclusiveTags": [],
+    "color": "#e11d48"
+  },
+  {
+    "id": "state.defense",
+    "parentTagId": "status.buff",
+    "displayName": "防御状态",
+    "mutuallyExclusiveTags": [],
+    "color": "#3b82f6"
+  },
+  {
+    "id": "state.shield",
+    "parentTagId": "state.defense",
+    "displayName": "护盾",
+    "mutuallyExclusiveTags": [],
+    "color": "#60a5fa"
+  },
+  {
+    "id": "state.super_armor",
+    "parentTagId": "state.defense",
+    "displayName": "霸体",
+    "mutuallyExclusiveTags": [
+      "state.stunned",
+      "state.rooted",
+      "state.taunted"
+    ],
+    "color": "#f59e0b"
+  },
+  {
+    "id": "state.invulnerable",
+    "parentTagId": "state.defense",
+    "displayName": "无敌",
+    "mutuallyExclusiveTags": [
+      "status.debuff",
+      "state.stunned",
+      "state.rooted",
+      "state.silenced",
+      "state.taunted"
+    ],
+    "color": "#fde047"
+  },
+  {
+    "id": "state.aura",
+    "parentTagId": "status.buff",
+    "displayName": "光环激活",
+    "mutuallyExclusiveTags": [],
+    "color": "#fb923c"
+  },
+  {
+    "id": "ability.melee",
+    "parentTagId": "",
+    "displayName": "近战技能",
+    "mutuallyExclusiveTags": [],
+    "color": "#f97316"
+  },
+  {
+    "id": "ability.fire",
+    "parentTagId": "",
+    "displayName": "火焰技能",
+    "mutuallyExclusiveTags": [],
+    "color": "#ef4444"
+  },
+  {
+    "id": "ability.arcane",
+    "parentTagId": "",
+    "displayName": "奥术技能",
+    "mutuallyExclusiveTags": [],
+    "color": "#a855f7"
+  },
+  {
+    "id": "ability.frost",
+    "parentTagId": "",
+    "displayName": "冰霜技能",
+    "mutuallyExclusiveTags": [],
+    "color": "#38bdf8"
+  },
+  {
+    "id": "ability.poison",
+    "parentTagId": "",
+    "displayName": "剧毒技能",
+    "mutuallyExclusiveTags": [],
+    "color": "#84cc16"
+  },
+  {
+    "id": "ability.holy",
+    "parentTagId": "",
+    "displayName": "圣光技能",
+    "mutuallyExclusiveTags": [],
+    "color": "#facc15"
+  },
+  {
+    "id": "ability.ranged",
+    "parentTagId": "",
+    "displayName": "远程箭术",
+    "mutuallyExclusiveTags": [],
+    "color": "#10b981"
+  }
+]

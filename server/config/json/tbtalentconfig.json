@@ -1,0 +1,243 @@
+[
+  {
+    "id": 1001,
+    "heroId": 1,
+    "name": "蛮力觉醒",
+    "desc": "永久提升力量 +20（联动提高物攻与最大生命）",
+    "costPoints": 1,
+    "modifierType": "ATTRIBUTE",
+    "targetId": 0,
+    "params": [
+      "strength",
+      "ADD",
+      "20"
+    ]
+  },
+  {
+    "id": 1002,
+    "heroId": 1,
+    "name": "连击大师",
+    "desc": "狂怒三连击伤害倍率提升 +35%",
+    "costPoints": 1,
+    "modifierType": "EFFECT",
+    "targetId": 101,
+    "params": [
+      "DAMAGE_MULT",
+      "350"
+    ]
+  },
+  {
+    "id": 1003,
+    "heroId": 1,
+    "name": "狂斧进化",
+    "desc": "将普攻[狂怒三连击]替换为强化[狂斧裂地斩]",
+    "costPoints": 1,
+    "modifierType": "REPLACE_ABILITY",
+    "targetId": 101,
+    "params": [
+      "199"
+    ]
+  },
+  {
+    "id": 2001,
+    "heroId": 2,
+    "name": "爆裂火球",
+    "desc": "火球术命中时在落点额外生成[爆裂余焰]火焰魔法场",
+    "costPoints": 1,
+    "modifierType": "PROJECTILE_PAYLOAD",
+    "targetId": 201,
+    "params": [
+      "EFFECT",
+      "2014"
+    ]
+  },
+  {
+    "id": 2002,
+    "heroId": 2,
+    "name": "烈焰增幅",
+    "desc": "烈焰火球与烈焰风暴伤害倍率 +30%",
+    "costPoints": 1,
+    "modifierType": "EFFECT",
+    "targetId": 201,
+    "params": [
+      "DAMAGE_MULT",
+      "300"
+    ]
+  },
+  {
+    "id": 2003,
+    "heroId": 2,
+    "name": "奥术学识",
+    "desc": "永久提升智力 +22 与法力上限",
+    "costPoints": 1,
+    "modifierType": "ATTRIBUTE",
+    "targetId": 0,
+    "params": [
+      "intelligence",
+      "ADD",
+      "22"
+    ]
+  },
+  {
+    "id": 3001,
+    "heroId": 3,
+    "name": "疾影身法",
+    "desc": "永久提升敏捷 +22 与暴击率",
+    "costPoints": 1,
+    "modifierType": "ATTRIBUTE",
+    "targetId": 0,
+    "params": [
+      "agility",
+      "ADD",
+      "22"
+    ]
+  },
+  {
+    "id": 3002,
+    "heroId": 3,
+    "name": "毒爆专家",
+    "desc": "剧毒引燃与影刃连刺伤害倍率 +35%",
+    "costPoints": 1,
+    "modifierType": "EFFECT",
+    "targetId": 303,
+    "params": [
+      "DAMAGE_MULT",
+      "350"
+    ]
+  },
+  {
+    "id": 3003,
+    "heroId": 3,
+    "name": "剧毒淬炼",
+    "desc": "淬毒飞镖额外附加 1 层剧毒弹头",
+    "costPoints": 1,
+    "modifierType": "PROJECTILE_PAYLOAD",
+    "targetId": 302,
+    "params": [
+      "STATUS",
+      "301",
+      "1"
+    ]
+  },
+  {
+    "id": 4001,
+    "heroId": 4,
+    "name": "圣洁光辉",
+    "desc": "圣光净化冷却缩减 25% 并提升治疗效果",
+    "costPoints": 1,
+    "modifierType": "EFFECT",
+    "targetId": 403,
+    "params": [
+      "CD_REDUCE_PCT",
+      "250"
+    ]
+  },
+  {
+    "id": 4002,
+    "heroId": 4,
+    "name": "神圣祷言",
+    "desc": "永久提升智力 +20 增强治疗与法伤",
+    "costPoints": 1,
+    "modifierType": "ATTRIBUTE",
+    "targetId": 0,
+    "params": [
+      "intelligence",
+      "ADD",
+      "20"
+    ]
+  },
+  {
+    "id": 4003,
+    "heroId": 4,
+    "name": "圣光惩戒",
+    "desc": "惩戒法阵伤害倍率 +35%",
+    "costPoints": 1,
+    "modifierType": "EFFECT",
+    "targetId": 404,
+    "params": [
+      "DAMAGE_MULT",
+      "350"
+    ]
+  },
+  {
+    "id": 5001,
+    "heroId": 5,
+    "name": "穿甲矢",
+    "desc": "穿云箭伤害倍率提升 +30%",
+    "costPoints": 1,
+    "modifierType": "EFFECT",
+    "targetId": 501,
+    "params": [
+      "DAMAGE_MULT",
+      "300"
+    ]
+  },
+  {
+    "id": 5002,
+    "heroId": 5,
+    "name": "连环弹射",
+    "desc": "弹射箭伤害倍率 +30% 且命中附加灼烧弹头",
+    "costPoints": 1,
+    "modifierType": "PROJECTILE_PAYLOAD",
+    "targetId": 504,
+    "params": [
+      "STATUS",
+      "201",
+      "1"
+    ]
+  },
+  {
+    "id": 5003,
+    "heroId": 5,
+    "name": "猎手迅捷",
+    "desc": "永久提升敏捷 +20 与移速",
+    "costPoints": 1,
+    "modifierType": "ATTRIBUTE",
+    "targetId": 0,
+    "params": [
+      "agility",
+      "ADD",
+      "20"
+    ]
+  },
+  {
+    "id": 6001,
+    "heroId": 6,
+    "name": "钢铁圣躯",
+    "desc": "永久提升耐力 +24（大幅提高生命与防御）",
+    "costPoints": 1,
+    "modifierType": "ATTRIBUTE",
+    "targetId": 0,
+    "params": [
+      "vitality",
+      "ADD",
+      "24"
+    ]
+  },
+  {
+    "id": 6002,
+    "heroId": 6,
+    "name": "圣锤神威",
+    "desc": "圣光重锤伤害倍率 +35%",
+    "costPoints": 1,
+    "modifierType": "EFFECT",
+    "targetId": 601,
+    "params": [
+      "DAMAGE_MULT",
+      "350"
+    ]
+  },
+  {
+    "id": 6003,
+    "heroId": 6,
+    "name": "威严审判",
+    "desc": "审判牵引冷却缩减 25%",
+    "costPoints": 1,
+    "modifierType": "EFFECT",
+    "targetId": 605,
+    "params": [
+      "CD_REDUCE_PCT",
+      "250"
+    ]
+  }
+]

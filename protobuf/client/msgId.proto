@@ -1,0 +1,82 @@
+syntax = "proto3";
+
+package simplegoactor.client;
+
+option go_package = "simplegoactor/server/common/proto/clientpb";
+
+// 客户端消息ID定义：Req 为奇数，Resp 和 Push 为偶数，每个业务模块独占 100 个号段
+enum MsgId {
+  MSG_ID_NONE = 0;                   // 占位值
+
+  ///////////////////////////登录、创角与基础心跳（101 - 199）///////////////////////////
+  HEART_REQ = 101;                   // 心跳请求
+  HEART_RESP = 102;                  // 心跳响应
+  PLAYER_LOGIN_REQ = 103;            // 角色登录请求（LoginType + LoginName + Portal 票据）
+  PLAYER_LOGIN_RESP = 104;           // 角色登录响应（返回是否需创角、玩家档案、所在地图）
+  CREATE_ROLE_REQ = 105;             // 首次登录创建角色请求（昵称与初始英雄 1..6）
+  CREATE_ROLE_RESP = 106;            // 首次登录创建角色响应
+
+  PLAYER_INFO_PUSH = 150;            // 玩家主档摘要推送（等级/经验/属性点/天赋点/当前英雄）
+  ACCOUNT_KICKED_PUSH = 152;         // 账号被顶号/封禁/停服踢下线推送
+  CLOCK_SYNC_PUSH = 154;             // 分布式逻辑时钟同步推送
+
+  ///////////////////////////英雄、属性点与天赋系统（201 - 299）///////////////////////////
+  GET_HERO_PROFILE_REQ = 201;        // 拉取角色英雄、属性点与已学天赋详情请求
+  GET_HERO_PROFILE_RESP = 202;       // 拉取角色英雄、属性点与已学天赋详情响应
+  SWITCH_HERO_REQ = 203;             // 切换英雄请求（支持 6 大英雄自由切换）
+  SWITCH_HERO_RESP = 204;            // 切换英雄响应
+  ALLOCATE_ATTR_REQ = 205;           // 分配一级属性点请求（力量/智力/敏捷/耐力）
+  ALLOCATE_ATTR_RESP = 206;          // 分配一级属性点响应
+  LEARN_TALENT_REQ = 207;            // 学习天赋修饰器请求
+  LEARN_TALENT_RESP = 208;           // 学习天赋修饰器响应
+  RESET_TALENT_REQ = 209;            // 重置当前英雄全部天赋点请求
+  RESET_TALENT_RESP = 210;           // 重置当前英雄全部天赋点响应
+
+  ///////////////////////////地图场景、传送与私人演武房（301 - 399）///////////////////////////
+  MAP_ENTER_REQ = 301;               // 进入当前绑定地图请求（首次进图、切图或重连）
+  MAP_ENTER_RESP = 302;              // 进入地图响应（返回地图快照与全量可见实体）
+  MAP_CHANGE_MAP_REQ = 303;          // 地图传送请求（支持本服 <-> 跨服同构节点无缝传送）
+  MAP_CHANGE_MAP_RESP = 304;         // 地图传送响应
+  MAP_CREATE_PRIVATE_REQ = 305;      // 创建私人演武试炼房（6 位房号独立 MapActor）请求
+  MAP_CREATE_PRIVATE_RESP = 306;     // 创建私人演武试炼房响应
+  MAP_JOIN_PRIVATE_REQ = 307;        // 输入 6 位房号加入私人演武房请求
+  MAP_JOIN_PRIVATE_RESP = 308;       // 加入私人演武房响应
+  MAP_LIST_REQ = 309;                // 查询在线公共地图与活跃私人演武房列表请求
+  MAP_LIST_RESP = 310;               // 查询地图列表响应
+  MAP_MOVE_REQ = 311;                // 玩家实时移动输入请求（方向/目标坐标）
+  MAP_MOVE_RESP = 312;               // 玩家移动确认响应
+  MAP_RESPAWN_REQ = 313;             // 阵亡复活请求
+  MAP_RESPAWN_RESP = 314;            // 阵亡复活响应
+  MAP_SPAWN_UNIT_REQ = 315;          // 竞技场/私人房召唤或清空 AI 英雄陪练与野怪请求
+  MAP_SPAWN_UNIT_RESP = 316;         // 召唤/清空单位响应
+  MAP_TOGGLE_PVP_CAMP_REQ = 317;     // 切换 PVP 阵营请求
+  MAP_TOGGLE_PVP_CAMP_RESP = 318;    // 切换 PVP 阵营响应
+
+  MAP_ENTITY_CHANGE_PUSH = 350;      // 视野内实体新增/更新/移除广播推送
+  MAP_MOVE_PUSH = 352;               // 实体坐标与朝向移动广播推送
+  MAP_ENTITY_STAT_PUSH = 354;        // 实体血/蓝/护盾/移速/等级/英雄变更同步推送
+  MAP_SWITCH_PUSH = 356;             // 服务端触发地图切换或跨服迁移推送
+
+  ///////////////////////////GAS 技能战斗、载具、状态与调试（401 - 499）///////////////////////////
+  MAP_CAST_ABILITY_REQ = 401;        // 释放 GAS 技能请求（普攻/连击/弹道/开关/献祭/魔法场）
+  MAP_CAST_ABILITY_RESP = 402;       // 释放 GAS 技能响应（返回冷却/充能/连击段/开关状态）
+  MAP_CANCEL_ABILITY_REQ = 403;      // 主动中断当前正在执行的技能请求
+  MAP_CANCEL_ABILITY_RESP = 404;     // 主动中断技能响应
+  MAP_GAS_DEBUG_SUB_REQ = 405;       // 订阅/取消订阅指定实体的 GAS 实时调试快照请求
+  MAP_GAS_DEBUG_SUB_RESP = 406;      // 订阅 GAS 调试快照响应
+
+  MAP_ABILITY_STATE_PUSH = 450;      // 己方技能冷却/充能/连击窗口/开关激活状态同步推送
+  MAP_COMBAT_HIT_PUSH = 452;         // 伤害/暴击/治疗/护盾吸收/免疫/吸血/反伤命中广播推送
+  MAP_CUE_PUSH = 454;                // GAS GameplayCue 表现事件广播推送（粒子/斩击/爆炸/毒转燃）
+  MAP_PROJECTILE_PUSH = 456;         // 投射物载具生成/位置/命中/销毁同步推送
+  MAP_MAGIC_FIELD_PUSH = 458;        // 魔法场与陷阱载具生成/触发/销毁同步推送
+  MAP_STATUS_CHANGE_PUSH = 460;      // 实体 Buff/Debuff 状态增删叠层同步推送
+  MAP_TAG_CHANGE_PUSH = 462;         // 实体层级 Tag 列表变更同步推送
+  MAP_GAS_DEBUG_PUSH = 464;          // 定向推送目标实体的 GAS 深度调试快照（属性Modifier/Tag计数/BT节点）
+
+  ///////////////////////////地图聊天频道（501 - 599）///////////////////////////
+  MAP_CHAT_REQ = 501;                // 地图频道自由聊天请求
+  MAP_CHAT_RESP = 502;               // 地图频道自由聊天响应
+
+  MAP_CHAT_PUSH = 550;               // 地图聊天广播推送
+}

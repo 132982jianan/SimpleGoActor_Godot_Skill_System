@@ -1,0 +1,158 @@
+[
+  {
+    "id": 1,
+    "code": "barbarian",
+    "name": "狂战士",
+    "title": "近战爆发 · 献祭连击",
+    "desc": "源自老李GAS原版主角：擅长三连击Combo、跳斩眩晕、开关减伤护盾与烈焰献祭光环。",
+    "color": "#ef4444",
+    "baseStrength": 24,
+    "baseIntelligence": 10,
+    "baseAgility": 14,
+    "baseVitality": 22,
+    "baseMoveSpeed": 265,
+    "abilityIds": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106
+    ],
+    "talentIds": [
+      1001,
+      1002,
+      1003
+    ]
+  },
+  {
+    "id": 2,
+    "code": "elementalist",
+    "name": "元素法师",
+    "title": "弹道法海 · 碎冰连携",
+    "desc": "掌控火球弹道、三连追踪奥术飞弹、周期烈焰风暴与冰霜碎冰Tag连携。",
+    "color": "#3b82f6",
+    "baseStrength": 8,
+    "baseIntelligence": 28,
+    "baseAgility": 12,
+    "baseVitality": 14,
+    "baseMoveSpeed": 255,
+    "abilityIds": [
+      201,
+      202,
+      203,
+      204,
+      205,
+      206
+    ],
+    "talentIds": [
+      2001,
+      2002,
+      2003
+    ]
+  },
+  {
+    "id": 3,
+    "code": "assassin",
+    "name": "暗影毒刃",
+    "title": "穿透叠毒 · 毒转燃引爆",
+    "desc": "高速影刃三连刺与穿透毒镖叠层中毒，释放剧毒引燃将中毒状态直接转化为高爆灼烧。",
+    "color": "#84cc16",
+    "baseStrength": 14,
+    "baseIntelligence": 12,
+    "baseAgility": 28,
+    "baseVitality": 14,
+    "baseMoveSpeed": 285,
+    "abilityIds": [
+      301,
+      302,
+      303,
+      304,
+      305,
+      306
+    ],
+    "talentIds": [
+      3001,
+      3002,
+      3003
+    ]
+  },
+  {
+    "id": 4,
+    "code": "priest",
+    "name": "圣光牧师",
+    "title": "继承驱散 · 庇护无敌",
+    "desc": "兼具友疗敌伤圣光弹、累加时长庇护、按父标签status.debuff一键净化与圣盾无敌。",
+    "color": "#facc15",
+    "baseStrength": 8,
+    "baseIntelligence": 26,
+    "baseAgility": 12,
+    "baseVitality": 18,
+    "baseMoveSpeed": 255,
+    "abilityIds": [
+      401,
+      402,
+      403,
+      404,
+      405,
+      406
+    ],
+    "talentIds": [
+      4001,
+      4002,
+      4003
+    ]
+  },
+  {
+    "id": 5,
+    "code": "ranger",
+    "name": "疾风游侠",
+    "title": "穿甲弹射 · 击退陷阱",
+    "desc": "精准穿云破甲箭、击退撞墙眩晕、冰霜触发陷阱、链式弹射箭与多充能疾风步。",
+    "color": "#10b981",
+    "baseStrength": 14,
+    "baseIntelligence": 12,
+    "baseAgility": 26,
+    "baseVitality": 16,
+    "baseMoveSpeed": 280,
+    "abilityIds": [
+      501,
+      502,
+      503,
+      504,
+      505,
+      506
+    ],
+    "talentIds": [
+      5001,
+      5002,
+      5003
+    ]
+  },
+  {
+    "id": 6,
+    "code": "paladin",
+    "name": "圣骑士",
+    "title": "嘲讽反伤 · 不屈圣契",
+    "desc": "强力控场嘲讽与霸体、荆棘反伤护盾破碎震爆、团队奉献光环与濒死拦截不屈被动。",
+    "color": "#f59e0b",
+    "baseStrength": 20,
+    "baseIntelligence": 16,
+    "baseAgility": 10,
+    "baseVitality": 26,
+    "baseMoveSpeed": 255,
+    "abilityIds": [
+      601,
+      602,
+      603,
+      604,
+      605,
+      606
+    ],
+    "talentIds": [
+      6001,
+      6002,
+      6003
+    ]
+  }
+]

@@ -1,0 +1,754 @@
+[
+  {
+    "id": 101,
+    "code": "stunned",
+    "name": "眩晕",
+    "desc": "无法移动和施放普通技能",
+    "icon": "stun",
+    "category": "CONTROL",
+    "durationMs": 1500,
+    "stackingPolicy": "REFRESH_DURATION",
+    "maxStacks": 1,
+    "priority": 10,
+    "isSave": false,
+    "deathRemove": true,
+    "tags": [
+      "state.stunned"
+    ],
+    "applyEffectIds": [],
+    "removeEffectIds": [],
+    "periodicIntervalMs": 0,
+    "periodicEffectIds": [],
+    "eventType": "",
+    "eventEffectIds": [],
+    "eventInternalCdMs": 0,
+    "cueId": "cue_status_stun"
+  },
+  {
+    "id": 102,
+    "code": "battle_cry",
+    "name": "战争怒吼",
+    "desc": "物攻+25%、移速+20%",
+    "icon": "cry",
+    "category": "BUFF",
+    "durationMs": 6000,
+    "stackingPolicy": "REFRESH_DURATION",
+    "maxStacks": 1,
+    "priority": 5,
+    "isSave": true,
+    "deathRemove": true,
+    "tags": [
+      "status.buff"
+    ],
+    "applyEffectIds": [
+      1009,
+      1010
+    ],
+    "removeEffectIds": [],
+    "periodicIntervalMs": 0,
+    "periodicEffectIds": [],
+    "eventType": "",
+    "eventEffectIds": [],
+    "eventInternalCdMs": 0,
+    "cueId": "cue_status_cry"
+  },
+  {
+    "id": 103,
+    "code": "iron_shield_toggle",
+    "name": "铁壁护盾",
+    "desc": "受击减伤40%（开关状态）",
+    "icon": "shield",
+    "category": "BUFF",
+    "durationMs": -1,
+    "stackingPolicy": "REFRESH_DURATION",
+    "maxStacks": 1,
+    "priority": 8,
+    "isSave": false,
+    "deathRemove": true,
+    "tags": [
+      "state.shield"
+    ],
+    "applyEffectIds": [],
+    "removeEffectIds": [],
+    "periodicIntervalMs": 0,
+    "periodicEffectIds": [],
+    "eventType": "damage_incoming",
+    "eventEffectIds": [
+      1011
+    ],
+    "eventInternalCdMs": 0,
+    "cueId": "cue_aura_shield"
+  },
+  {
+    "id": 104,
+    "code": "sacrifice_toggle",
+    "name": "烈焰献祭",
+    "desc": "持续灼烧周围敌人",
+    "icon": "flame",
+    "category": "AURA",
+    "durationMs": -1,
+    "stackingPolicy": "REFRESH_DURATION",
+    "maxStacks": 1,
+    "priority": 8,
+    "isSave": false,
+    "deathRemove": true,
+    "tags": [
+      "state.aura"
+    ],
+    "applyEffectIds": [],
+    "removeEffectIds": [],
+    "periodicIntervalMs": 0,
+    "periodicEffectIds": [],
+    "eventType": "",
+    "eventEffectIds": [],
+    "eventInternalCdMs": 0,
+    "cueId": "cue_aura_fire"
+  },
+  {
+    "id": 105,
+    "code": "barb_unyielding_passive",
+    "name": "不屈战魂",
+    "desc": "耐力+12，残血受击减伤",
+    "icon": "passive",
+    "category": "PASSIVE",
+    "durationMs": -1,
+    "stackingPolicy": "REFRESH_DURATION",
+    "maxStacks": 1,
+    "priority": 1,
+    "isSave": false,
+    "deathRemove": false,
+    "tags": [
+      "status.buff"
+    ],
+    "applyEffectIds": [
+      1014
+    ],
+    "removeEffectIds": [],
+    "periodicIntervalMs": 0,
+    "periodicEffectIds": [],
+    "eventType": "damage_incoming_low_hp",
+    "eventEffectIds": [
+      1015
+    ],
+    "eventInternalCdMs": 0,
+    "cueId": ""
+  },
+  {
+    "id": 201,
+    "code": "burn",
+    "name": "灼烧",
+    "desc": "每0.5s受到火焰灼烧伤害，最多3层",
+    "icon": "burn",
+    "category": "DEBUFF",
+    "durationMs": 4000,
+    "stackingPolicy": "REFRESH_AND_STACK",
+    "maxStacks": 3,
+    "priority": 5,
+    "isSave": false,
+    "deathRemove": true,
+    "tags": [
+      "status.burn"
+    ],
+    "applyEffectIds": [],
+    "removeEffectIds": [],
+    "periodicIntervalMs": 500,
+    "periodicEffectIds": [
+      2003
+    ],
+    "eventType": "",
+    "eventEffectIds": [],
+    "eventInternalCdMs": 0,
+    "cueId": "cue_status_burn"
+  },
+  {
+    "id": 202,
+    "code": "freeze",
+    "name": "冰冻",
+    "desc": "定身且易触发碎冰连携",
+    "icon": "freeze",
+    "category": "CONTROL",
+    "durationMs": 2000,
+    "stackingPolicy": "REFRESH_DURATION",
+    "maxStacks": 1,
+    "priority": 9,
+    "isSave": false,
+    "deathRemove": true,
+    "tags": [
+      "status.freeze",
+      "state.rooted"
+    ],
+    "applyEffectIds": [],
+    "removeEffectIds": [],
+    "periodicIntervalMs": 0,
+    "periodicEffectIds": [],
+    "eventType": "",
+    "eventEffectIds": [],
+    "eventInternalCdMs": 0,
+    "cueId": "cue_status_freeze"
+  },
+  {
+    "id": 203,
+    "code": "mage_resonance_passive",
+    "name": "元素共鸣",
+    "desc": "智力+15%、冷却缩减+10%",
+    "icon": "passive",
+    "category": "PASSIVE",
+    "durationMs": -1,
+    "stackingPolicy": "REFRESH_DURATION",
+    "maxStacks": 1,
+    "priority": 1,
+    "isSave": false,
+    "deathRemove": false,
+    "tags": [
+      "status.buff"
+    ],
+    "applyEffectIds": [
+      2010,
+      2011
+    ],
+    "removeEffectIds": [],
+    "periodicIntervalMs": 0,
+    "periodicEffectIds": [],
+    "eventType": "",
+    "eventEffectIds": [],
+    "eventInternalCdMs": 0,
+    "cueId": ""
+  },
+  {
+    "id": 301,
+    "code": "poison",
+    "name": "剧毒",
+    "desc": "每0.6s受到真实毒伤，可叠加5层",
+    "icon": "poison",
+    "category": "DEBUFF",
+    "durationMs": 5000,
+    "stackingPolicy": "INTENSITY",
+    "maxStacks": 5,
+    "priority": 5,
+    "isSave": false,
+    "deathRemove": true,
+    "tags": [
+      "status.poison"
+    ],
+    "applyEffectIds": [],
+    "removeEffectIds": [],
+    "periodicIntervalMs": 600,
+    "periodicEffectIds": [
+      3006
+    ],
+    "eventType": "",
+    "eventEffectIds": [],
+    "eventInternalCdMs": 0,
+    "cueId": "cue_status_poison"
+  },
+  {
+    "id": 302,
+    "code": "smoke_blind",
+    "name": "烟雾致盲",
+    "desc": "身处烟雾中移速-40%",
+    "icon": "blind",
+    "category": "DEBUFF",
+    "durationMs": -1,
+    "stackingPolicy": "REFRESH_DURATION",
+    "maxStacks": 1,
+    "priority": 4,
+    "isSave": false,
+    "deathRemove": true,
+    "tags": [
+      "status.blind",
+      "status.slow"
+    ],
+    "applyEffectIds": [
+      3010
+    ],
+    "removeEffectIds": [],
+    "periodicIntervalMs": 0,
+    "periodicEffectIds": [],
+    "eventType": "",
+    "eventEffectIds": [],
+    "eventInternalCdMs": 0,
+    "cueId": "cue_status_blind"
+  },
+  {
+    "id": 303,
+    "code": "shadow_invuln",
+    "name": "暗影无敌",
+    "desc": "免疫一切伤害与控制",
+    "icon": "invuln",
+    "category": "BUFF",
+    "durationMs": 1200,
+    "stackingPolicy": "REFRESH_DURATION",
+    "maxStacks": 1,
+    "priority": 20,
+    "isSave": false,
+    "deathRemove": true,
+    "tags": [
+      "state.invulnerable"
+    ],
+    "applyEffectIds": [],
+    "removeEffectIds": [],
+    "periodicIntervalMs": 0,
+    "periodicEffectIds": [],
+    "eventType": "",
+    "eventEffectIds": [],
+    "eventInternalCdMs": 0,
+    "cueId": "cue_status_invuln"
+  },
+  {
+    "id": 304,
+    "code": "assassin_lethal_passive",
+    "name": "致命剧毒",
+    "desc": "敏捷+15，暴击回蓝并叠毒",
+    "icon": "passive",
+    "category": "PASSIVE",
+    "durationMs": -1,
+    "stackingPolicy": "REFRESH_DURATION",
+    "maxStacks": 1,
+    "priority": 1,
+    "isSave": false,
+    "deathRemove": false,
+    "tags": [
+      "status.buff"
+    ],
+    "applyEffectIds": [
+      3014
+    ],
+    "removeEffectIds": [],
+    "periodicIntervalMs": 0,
+    "periodicEffectIds": [],
+    "eventType": "crit_hit",
+    "eventEffectIds": [
+      3013
+    ],
+    "eventInternalCdMs": 1000,
+    "cueId": ""
+  },
+  {
+    "id": 401,
+    "code": "holy_blessing",
+    "name": "神圣庇护",
+    "desc": "持续回血并附加护盾，重复施放累加时长",
+    "icon": "heal",
+    "category": "BUFF",
+    "durationMs": 4000,
+    "stackingPolicy": "ACCUMULATE_DURATION",
+    "maxStacks": 1,
+    "priority": 6,
+    "isSave": true,
+    "deathRemove": true,
+    "tags": [
+      "status.buff",
+      "state.shield"
+    ],
+    "applyEffectIds": [
+      4005
+    ],
+    "removeEffectIds": [],
+    "periodicIntervalMs": 800,
+    "periodicEffectIds": [
+      4004
+    ],
+    "eventType": "",
+    "eventEffectIds": [],
+    "eventInternalCdMs": 0,
+    "cueId": "cue_status_heal"
+  },
+  {
+    "id": 402,
+    "code": "holy_root",
+    "name": "惩戒定身",
+    "desc": "无法移动",
+    "icon": "root",
+    "category": "CONTROL",
+    "durationMs": 1200,
+    "stackingPolicy": "REFRESH_DURATION",
+    "maxStacks": 1,
+    "priority": 8,
+    "isSave": false,
+    "deathRemove": true,
+    "tags": [
+      "state.rooted"
+    ],
+    "applyEffectIds": [],
+    "removeEffectIds": [],
+    "periodicIntervalMs": 0,
+    "periodicEffectIds": [],
+    "eventType": "",
+    "eventEffectIds": [],
+    "eventInternalCdMs": 0,
+    "cueId": "cue_status_root"
+  },
+  {
+    "id": 403,
+    "code": "holy_invuln",
+    "name": "圣盾无敌",
+    "desc": "3s免疫一切伤害与负面效果",
+    "icon": "invuln",
+    "category": "BUFF",
+    "durationMs": 3000,
+    "stackingPolicy": "REFRESH_DURATION",
+    "maxStacks": 1,
+    "priority": 25,
+    "isSave": false,
+    "deathRemove": true,
+    "tags": [
+      "state.invulnerable"
+    ],
+    "applyEffectIds": [],
+    "removeEffectIds": [],
+    "periodicIntervalMs": 0,
+    "periodicEffectIds": [],
+    "eventType": "",
+    "eventEffectIds": [],
+    "eventInternalCdMs": 0,
+    "cueId": "cue_status_invuln"
+  },
+  {
+    "id": 404,
+    "code": "priest_grace_passive",
+    "name": "神圣恩典",
+    "desc": "受击半血以下自动回血15%（12s CD）",
+    "icon": "passive",
+    "category": "PASSIVE",
+    "durationMs": -1,
+    "stackingPolicy": "REFRESH_DURATION",
+    "maxStacks": 1,
+    "priority": 1,
+    "isSave": false,
+    "deathRemove": false,
+    "tags": [
+      "status.buff"
+    ],
+    "applyEffectIds": [],
+    "removeEffectIds": [],
+    "periodicIntervalMs": 0,
+    "periodicEffectIds": [],
+    "eventType": "damage_incoming_low_hp",
+    "eventEffectIds": [
+      4010
+    ],
+    "eventInternalCdMs": 12000,
+    "cueId": ""
+  },
+  {
+    "id": 501,
+    "code": "trap_root",
+    "name": "冰霜定身",
+    "desc": "陷阱触发2s定身",
+    "icon": "root",
+    "category": "CONTROL",
+    "durationMs": 2000,
+    "stackingPolicy": "REFRESH_DURATION",
+    "maxStacks": 1,
+    "priority": 9,
+    "isSave": false,
+    "deathRemove": true,
+    "tags": [
+      "state.rooted",
+      "status.freeze"
+    ],
+    "applyEffectIds": [],
+    "removeEffectIds": [],
+    "periodicIntervalMs": 0,
+    "periodicEffectIds": [],
+    "eventType": "",
+    "eventEffectIds": [],
+    "eventInternalCdMs": 0,
+    "cueId": "cue_status_freeze"
+  },
+  {
+    "id": 502,
+    "code": "grievous_wounds",
+    "name": "重伤",
+    "desc": "受到的治疗效果降低50%",
+    "icon": "grievous",
+    "category": "DEBUFF",
+    "durationMs": 4000,
+    "stackingPolicy": "REFRESH_DURATION",
+    "maxStacks": 1,
+    "priority": 5,
+    "isSave": false,
+    "deathRemove": true,
+    "tags": [
+      "status.grievous"
+    ],
+    "applyEffectIds": [],
+    "removeEffectIds": [],
+    "periodicIntervalMs": 0,
+    "periodicEffectIds": [],
+    "eventType": "",
+    "eventEffectIds": [],
+    "eventInternalCdMs": 0,
+    "cueId": "cue_status_grievous"
+  },
+  {
+    "id": 503,
+    "code": "wind_haste",
+    "name": "疾风加速",
+    "desc": "移速+35%",
+    "icon": "haste",
+    "category": "BUFF",
+    "durationMs": 3000,
+    "stackingPolicy": "REFRESH_DURATION",
+    "maxStacks": 1,
+    "priority": 5,
+    "isSave": true,
+    "deathRemove": true,
+    "tags": [
+      "status.buff"
+    ],
+    "applyEffectIds": [
+      5010
+    ],
+    "removeEffectIds": [],
+    "periodicIntervalMs": 0,
+    "periodicEffectIds": [],
+    "eventType": "",
+    "eventEffectIds": [],
+    "eventInternalCdMs": 0,
+    "cueId": "cue_status_haste"
+  },
+  {
+    "id": 504,
+    "code": "ranger_hawkeye_passive",
+    "name": "鹰眼专注",
+    "desc": "暴击率+15%",
+    "icon": "passive",
+    "category": "PASSIVE",
+    "durationMs": -1,
+    "stackingPolicy": "REFRESH_DURATION",
+    "maxStacks": 1,
+    "priority": 1,
+    "isSave": false,
+    "deathRemove": false,
+    "tags": [
+      "status.buff"
+    ],
+    "applyEffectIds": [
+      5011
+    ],
+    "removeEffectIds": [],
+    "periodicIntervalMs": 0,
+    "periodicEffectIds": [],
+    "eventType": "",
+    "eventEffectIds": [],
+    "eventInternalCdMs": 0,
+    "cueId": ""
+  },
+  {
+    "id": 601,
+    "code": "short_stun",
+    "name": "重锤眩晕",
+    "desc": "0.8s短暂眩晕",
+    "icon": "stun",
+    "category": "CONTROL",
+    "durationMs": 800,
+    "stackingPolicy": "REFRESH_DURATION",
+    "maxStacks": 1,
+    "priority": 10,
+    "isSave": false,
+    "deathRemove": true,
+    "tags": [
+      "state.stunned"
+    ],
+    "applyEffectIds": [],
+    "removeEffectIds": [],
+    "periodicIntervalMs": 0,
+    "periodicEffectIds": [],
+    "eventType": "",
+    "eventEffectIds": [],
+    "eventInternalCdMs": 0,
+    "cueId": "cue_status_stun"
+  },
+  {
+    "id": 602,
+    "code": "super_armor",
+    "name": "霸体",
+    "desc": "4s免疫眩晕/定身/击退/嘲讽",
+    "icon": "armor",
+    "category": "BUFF",
+    "durationMs": 4000,
+    "stackingPolicy": "REFRESH_DURATION",
+    "maxStacks": 1,
+    "priority": 15,
+    "isSave": false,
+    "deathRemove": true,
+    "tags": [
+      "state.super_armor"
+    ],
+    "applyEffectIds": [],
+    "removeEffectIds": [],
+    "periodicIntervalMs": 0,
+    "periodicEffectIds": [],
+    "eventType": "",
+    "eventEffectIds": [],
+    "eventInternalCdMs": 0,
+    "cueId": "cue_status_armor"
+  },
+  {
+    "id": 603,
+    "code": "thorns_shield",
+    "name": "荆棘圣盾",
+    "desc": "高额护盾+受击反伤35%，破碎触发震爆",
+    "icon": "shield",
+    "category": "BUFF",
+    "durationMs": 5000,
+    "stackingPolicy": "REFRESH_DURATION",
+    "maxStacks": 1,
+    "priority": 12,
+    "isSave": false,
+    "deathRemove": true,
+    "tags": [
+      "state.shield"
+    ],
+    "applyEffectIds": [
+      6007
+    ],
+    "removeEffectIds": [
+      6009
+    ],
+    "periodicIntervalMs": 0,
+    "periodicEffectIds": [],
+    "eventType": "damage_incoming",
+    "eventEffectIds": [
+      6008
+    ],
+    "eventInternalCdMs": 0,
+    "cueId": "cue_aura_shield"
+  },
+  {
+    "id": 604,
+    "code": "devotion_toggle",
+    "name": "奉献光环",
+    "desc": "周期为友军施加攻防增益",
+    "icon": "aura",
+    "category": "AURA",
+    "durationMs": -1,
+    "stackingPolicy": "REFRESH_DURATION",
+    "maxStacks": 1,
+    "priority": 8,
+    "isSave": false,
+    "deathRemove": true,
+    "tags": [
+      "state.aura"
+    ],
+    "applyEffectIds": [],
+    "removeEffectIds": [],
+    "periodicIntervalMs": 1000,
+    "periodicEffectIds": [
+      6010
+    ],
+    "eventType": "",
+    "eventEffectIds": [],
+    "eventInternalCdMs": 0,
+    "cueId": "cue_aura_gold"
+  },
+  {
+    "id": 605,
+    "code": "devotion_buff",
+    "name": "奉献祝福",
+    "desc": "攻击+15%、防御+25%",
+    "icon": "buff",
+    "category": "BUFF",
+    "durationMs": 1500,
+    "stackingPolicy": "REFRESH_DURATION",
+    "maxStacks": 1,
+    "priority": 5,
+    "isSave": false,
+    "deathRemove": true,
+    "tags": [
+      "status.buff"
+    ],
+    "applyEffectIds": [
+      6011,
+      6012
+    ],
+    "removeEffectIds": [],
+    "periodicIntervalMs": 0,
+    "periodicEffectIds": [],
+    "eventType": "",
+    "eventEffectIds": [],
+    "eventInternalCdMs": 0,
+    "cueId": ""
+  },
+  {
+    "id": 606,
+    "code": "silenced",
+    "name": "沉默",
+    "desc": "2s无法施放技能",
+    "icon": "silence",
+    "category": "CONTROL",
+    "durationMs": 2000,
+    "stackingPolicy": "REFRESH_DURATION",
+    "maxStacks": 1,
+    "priority": 10,
+    "isSave": false,
+    "deathRemove": true,
+    "tags": [
+      "state.silenced"
+    ],
+    "applyEffectIds": [],
+    "removeEffectIds": [],
+    "periodicIntervalMs": 0,
+    "periodicEffectIds": [],
+    "eventType": "",
+    "eventEffectIds": [],
+    "eventInternalCdMs": 0,
+    "cueId": "cue_status_silence"
+  },
+  {
+    "id": 607,
+    "code": "undying_invuln",
+    "name": "不屈无敌",
+    "desc": "2s无敌与35%最大血量护盾",
+    "icon": "invuln",
+    "category": "BUFF",
+    "durationMs": 2000,
+    "stackingPolicy": "REFRESH_DURATION",
+    "maxStacks": 1,
+    "priority": 25,
+    "isSave": false,
+    "deathRemove": true,
+    "tags": [
+      "state.invulnerable",
+      "state.shield"
+    ],
+    "applyEffectIds": [
+      6017
+    ],
+    "removeEffectIds": [],
+    "periodicIntervalMs": 0,
+    "periodicEffectIds": [],
+    "eventType": "",
+    "eventEffectIds": [],
+    "eventInternalCdMs": 0,
+    "cueId": "cue_status_invuln"
+  },
+  {
+    "id": 608,
+    "code": "pala_undying_passive",
+    "name": "不屈圣契",
+    "desc": "致命伤保留1血并触发2s无敌（30s CD）",
+    "icon": "passive",
+    "category": "PASSIVE",
+    "durationMs": -1,
+    "stackingPolicy": "REFRESH_DURATION",
+    "maxStacks": 1,
+    "priority": 1,
+    "isSave": false,
+    "deathRemove": false,
+    "tags": [
+      "status.buff"
+    ],
+    "applyEffectIds": [],
+    "removeEffectIds": [],
+    "periodicIntervalMs": 0,
+    "periodicEffectIds": [],
+    "eventType": "before_fatal",
+    "eventEffectIds": [
+      6016
+    ],
+    "eventInternalCdMs": 30000,
+    "cueId": ""
+  }
+]

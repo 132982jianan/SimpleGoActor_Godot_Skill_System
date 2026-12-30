@@ -1,0 +1,179 @@
+syntax = "proto3";
+
+package simplegoactor.rpc;
+
+option go_package = "simplegoactor/server/common/proto/rpcpb";
+
+// 同构 MMO Game 节点对外跨进程 gRPC 服务（承载 Session / Account / Player / MapActor）
+service GameRpcService {
+  // 跨 Game 节点同账号顶号互踢或 Insight 后台强制踢下线
+  rpc KickPlayer(GameKickPlayerAsk) returns (GameKickPlayerAnswer);
+  // 远端节点向本节点指定在线玩家批量下行推送客户端消息
+  rpc PushClientMsg(GamePushClientMsgAsk) returns (GamePushClientMsgAnswer);
+  // 同步集群分布式逻辑时钟偏移量
+  rpc SyncClockOffset(GameSyncClockOffsetAsk) returns (GameSyncClockOffsetAnswer);
+  // 查询本 Game 节点实时在线与地图负载指标
+  rpc GetNodeStats(GameGetNodeStatsAsk) returns (GameGetNodeStatsAnswer);
+  // Insight 后台查询在线玩家实时内存摘要
+  rpc GmGetPlayerSummary(GameGmGetPlayerSummaryAsk) returns (GameGmGetPlayerSummaryAnswer);
+  // Insight 后台调整在线玩家等级、属性点、天赋点或英雄
+  rpc GmModifyPlayerGrowth(GameGmModifyPlayerGrowthAsk) returns (GameGmModifyPlayerGrowthAnswer);
+  // Insight 后台查询本 Game 节点全部活跃 MapActor 地图状态
+  rpc GmListActiveMaps(GameGmListActiveMapsAsk) returns (GameGmListActiveMapsAnswer);
+  // Insight 后台查询指定 MapActor 内全部实体（玩家/AI/野怪）详情
+  rpc GmGetMapDetail(GameGmGetMapDetailAsk) returns (GameGmGetMapDetailAnswer);
+  // Insight 后台管理指定 MapActor（关闭私人房/清空AI/重置野怪）
+  rpc GmControlMap(GameGmControlMapAsk) returns (GameGmControlMapAnswer);
+}
+
+// 跨 Game 节点踢下线请求
+message GameKickPlayerAsk {
+  string accountKey = 1;  // 全局账号键
+  int64 playerId = 2;     // 玩家 ID（可选）
+  int64 sessionId = 3;    // 指定驱逐的旧会话 ID（0 表示踢当前账号会话）
+  int32 logoutReason = 4; // clientpb.LogoutReason
+  string message = 5;     // 下发给客户端的提示文案
+}
+message GameKickPlayerAnswer {
+  bool ok = 1;        // 是否处理成功
+  string message = 2; // 附加说明
+}
+
+// 远端节点向指定在线玩家推送客户端协议消息
+message GamePushClientMsgAsk {
+  repeated int64 playerIds = 1; // 目标在线玩家 ID 列表（空且 broadcast=true 表示全员广播）
+  bool broadcast = 2;           // 是否向本节点全部在线玩家广播
+  int32 msgId = 3;              // clientpb.MsgId 枚举值
+  bytes body = 4;               // 客户端协议消息体序列化字节
+}
+message GamePushClientMsgAnswer {
+  bool ok = 1;           // 是否成功投递
+  int32 pushedCount = 2; // 实际投递在线连接数
+}
+
+// 同步分布式逻辑时钟请求
+message GameSyncClockOffsetAsk {
+  int64 offsetMs = 1; // 最新逻辑时钟偏移（毫秒）
+}
+message GameSyncClockOffsetAnswer {
+  bool ok = 1;            // 是否成功
+  int64 serverTimeMs = 2; // 同步后的逻辑时间戳
+}
+
+// 查询本 Game 节点实时指标请求
+message GameGetNodeStatsAsk {
+}
+message GameGetNodeStatsAnswer {
+  int32 nodeId = 1;         // Game 节点槽位 ID
+  int32 onlineSessions = 2; // 当前在线 WS 连接数
+  int32 onlinePlayers = 3;  // 当前在线玩家 Actor 数
+  int32 activeMaps = 4;     // 当前活跃 MapActor 数
+  int64 serverTimeMs = 5;   // 当前逻辑时间戳
+}
+
+// Insight 查询在线玩家实时内存摘要请求
+message GameGmGetPlayerSummaryAsk {
+  int64 playerId = 1; // 目标玩家 ID
+}
+message GameGmGetPlayerSummaryAnswer {
+  bool ok = 1;                 // 是否命中在线玩家
+  int64 playerId = 2;          // 玩家 ID
+  string accountKey = 3;       // 全局账号键
+  string nickname = 4;         // 昵称
+  int32 heroId = 5;            // 当前英雄 ID
+  int32 level = 6;             // 当前等级
+  int64 exp = 7;               // 当前经验
+  int32 freeAttrPoints = 8;    // 剩余属性点
+  int32 freeTalentPoints = 9;  // 剩余天赋点
+  int32 currentMapId = 10;     // 当前所在地图 ID
+  string currentMapKey = 11;   // 当前所在 MapActor 键
+  bool online = 12;            // 是否在线
+  int64 updatedAt = 13;        // 最近更新时间戳（毫秒）
+}
+
+// Insight 调整在线玩家成长与英雄参数请求
+message GameGmModifyPlayerGrowthAsk {
+  int64 playerId = 1;         // 目标玩家 ID
+  int32 levelDelta = 2;       // 等级增量（可正可负，0 不变）
+  int32 attrPointsDelta = 3;  // 属性点增量
+  int32 talentPointsDelta = 4;// 天赋点增量
+  int32 switchHeroId = 5;     // 可选强制切换英雄（0 不变）
+  int32 teleportMapId = 6;    // 可选强制传送至指定公共地图（0 不变）
+  string operator = 7;        // 管理员账号
+  string reason = 8;          // 备注
+}
+message GameGmModifyPlayerGrowthAnswer {
+  bool ok = 1;                // 是否成功
+  string message = 2;         // 结果说明
+  int32 newLevel = 3;         // 变更后等级
+  int32 newAttrPoints = 4;    // 变更后剩余属性点
+  int32 newTalentPoints = 5;  // 变更后剩余天赋点
+  int32 newHeroId = 6;        // 变更后英雄 ID
+  int32 newMapId = 7;         // 变更后所在地图 ID
+}
+
+// Insight 列出本 Game 节点全部活跃 MapActor 摘要请求
+message GameGmListActiveMapsAsk {
+}
+message GameGmListActiveMapsAnswer {
+  repeated GmActiveMapItem maps = 1; // 本节点活跃地图列表
+}
+
+// Insight 查询单个 MapActor 详细实体快照请求
+message GameGmGetMapDetailAsk {
+  string mapKey = 1; // MapActor 唯一键
+}
+message GameGmGetMapDetailAnswer {
+  bool ok = 1;                          // 是否找到该地图
+  GmActiveMapItem summary = 2;          // 地图摘要
+  repeated GmMapEntityItem entities = 3;// 图内全部实体列表
+}
+
+// Insight 运维控制单个 MapActor 请求
+message GameGmControlMapAsk {
+  string mapKey = 1;   // 目标 MapActor 键
+  string action = 2;   // close_private / clear_ai / reset_monsters
+  string operator = 3; // 管理员账号
+  string reason = 4;   // 操作原因
+}
+message GameGmControlMapAnswer {
+  bool ok = 1;        // 是否执行成功
+  string message = 2; // 结果反馈
+}
+
+//////////下面是一些结构//////////
+
+// 活跃 MapActor 监控摘要
+message GmActiveMapItem {
+  string mapKey = 1;         // MapActor 唯一键
+  int32 mapId = 2;           // 地图模板 ID
+  string mapName = 3;        // 地图名
+  int32 gameNodeId = 4;      // 所在同构 Game 节点 ID
+  bool isPrivate = 5;        // 是否私人演武房
+  bool allowPvp = 6;         // 是否允许 PVP
+  int32 playerCount = 7;     // 玩家数
+  int32 aiHeroCount = 8;     // AI 英雄数
+  int32 monsterCount = 9;    // 野怪数
+  int32 projectileCount = 10;// 飞行中投射物数
+  int32 magicFieldCount = 11;// 活跃魔法场/陷阱数
+  int64 createdAt = 12;      // 创建时间戳
+}
+
+// 地图实体监控明细
+message GmMapEntityItem {
+  int32 entityId = 1;   // 实体 ID
+  string entityType = 2;// PLAYER / AI_HERO / MONSTER
+  int64 playerId = 3;   // 玩家 ID（非玩家为 0）
+  string name = 4;      // 名称
+  int32 heroId = 5;     // 英雄 ID
+  int32 level = 6;      // 等级
+  int32 hp = 7;         // 当前血量
+  int32 hpMax = 8;      // 最大血量
+  int32 mp = 9;         // 当前蓝量
+  int32 shield = 10;    // 护盾值
+  float x = 11;         // 坐标 X
+  float y = 12;         // 坐标 Y
+  bool alive = 13;      // 是否存活
+  repeated string tags = 14;     // 活跃 Tag 列表
+  repeated string statuses = 15; // 活跃 Status 摘要
+}

@@ -1,0 +1,78 @@
+[
+  {
+    "id": 1,
+    "code": "skeleton_warrior",
+    "name": "骷髅战士",
+    "isBoss": false,
+    "level": 2,
+    "maxHp": 650,
+    "attack": 38,
+    "defense": 18,
+    "moveSpeed": 180,
+    "aggroRange": 300,
+    "attackRange": 90,
+    "expReward": 80,
+    "abilityIds": [
+      901,
+      902
+    ],
+    "color": "#94a3b8"
+  },
+  {
+    "id": 2,
+    "code": "skeleton_mage",
+    "name": "火焰骷髅法师",
+    "isBoss": false,
+    "level": 3,
+    "maxHp": 520,
+    "attack": 46,
+    "defense": 12,
+    "moveSpeed": 165,
+    "aggroRange": 360,
+    "attackRange": 320,
+    "expReward": 110,
+    "abilityIds": [
+      903
+    ],
+    "color": "#f97316"
+  },
+  {
+    "id": 3,
+    "code": "venom_spider",
+    "name": "剧毒荒野蜘蛛",
+    "isBoss": false,
+    "level": 3,
+    "maxHp": 580,
+    "attack": 42,
+    "defense": 14,
+    "moveSpeed": 200,
+    "aggroRange": 320,
+    "attackRange": 220,
+    "expReward": 105,
+    "abilityIds": [
+      904,
+      901
+    ],
+    "color": "#84cc16"
+  },
+  {
+    "id": 4,
+    "code": "flame_lord_boss",
+    "name": "炎魔领主(首领)",
+    "isBoss": true,
+    "level": 6,
+    "maxHp": 2600,
+    "attack": 72,
+    "defense": 32,
+    "moveSpeed": 190,
+    "aggroRange": 420,
+    "attackRange": 260,
+    "expReward": 420,
+    "abilityIds": [
+      905,
+      903,
+      902
+    ],
+    "color": "#dc2626"
+  }
+]

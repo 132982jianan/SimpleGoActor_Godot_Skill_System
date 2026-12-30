@@ -1,0 +1,434 @@
+syntax = "proto3";
+
+package simplegoactor.client;
+
+option go_package = "simplegoactor/server/common/proto/clientpb";
+
+import "client/error.proto";
+
+// 角色进入当前绑定地图请求（首次进图或断线重连）
+message MapEnterReq {
+}
+message MapEnterResp {
+  ErrorCode code = 1;                     // 错误码
+  int32 mapId = 2;                        // 地图模板 ID（1001~1004）
+  string mapKey = 3;                      // MapActor 实例键（公共图如 "pub:1001:1"，私人房为 6 位房号）
+  string mapName = 4;                     // 地图名称
+  bool isPrivate = 5;                     // 是否私人演武房
+  bool allowPvp = 6;                      // 当前地图是否允许 PVP
+  int32 meEntityId = 7;                   // 己方实体 ID
+  repeated MapEntityInfo entities = 8;    // 初始全量可见实体（玩家/AI英雄/野怪）
+  repeated MapProjectileInfo projectiles = 9; // 当前飞行中的投射物
+  repeated MapMagicFieldInfo fields = 10; // 当前活跃的魔法场与陷阱
+  repeated AbilityRuntimeInfo abilities = 11; // 己方 6 技能当前运行态
+  int64 serverTimeMs = 12;                // 当前逻辑时间戳
+  bool isCross = 13;                      // 当前所在地图是否为跨服地图
+  string nodeName = 14;                   // 当前承载该地图的同构节点名（如 game1 / cross1）
+}
+
+// 地图传送请求（经传送阵或世界地图传送，支持本服 <-> 跨服同构节点无缝切服传送）
+message MapChangeMapReq {
+  int32 targetMapId = 1; // 目标公共地图 ID（1001~1003）
+  int32 portalId = 2;    // 可选传送阵 ID（0 表示通过快捷世界地图传送）
+}
+message MapChangeMapResp {
+  ErrorCode code = 1;       // 错误码
+  int32 mapId = 2;          // 目标地图 ID
+  string mapKey = 3;        // 目标 MapActor 实例键
+  bool isCross = 4;         // 目标地图是否为跨服地图
+  bool needTransfer = 5;    // true 表示需跨节点直连切服（客户端断开旧 WS 并直连 targetWsUrl）
+  string targetWsUrl = 6;   // 切服目标同构 Game/Cross 节点 WS 地址
+  string transferToken = 7; // 服务端签发的短期直连切服票据（免重新走 Portal 登录）
+}
+
+// 创建私人演武试炼房请求（6 位房号独立 MapActor）
+message MapCreatePrivateReq {
+  string title = 1; // 房间自定义标题（可选）
+}
+message MapCreatePrivateResp {
+  ErrorCode code = 1;  // 错误码
+  string roomCode = 2; // 6 位私人房号（同时也是 mapKey）
+  int32 mapId = 3;     // 地图模板 ID（1004）
+}
+
+// 加入私人演武试炼房请求
+message MapJoinPrivateReq {
+  string roomCode = 1; // 6 位私人房号
+}
+message MapJoinPrivateResp {
+  ErrorCode code = 1;  // 错误码
+  string roomCode = 2; // 房号
+  int32 mapId = 3;     // 地图模板 ID
+}
+
+// 查询全部公共地图与活跃私人房列表请求
+message MapListReq {
+}
+message MapListResp {
+  ErrorCode code = 1;            // 错误码
+  repeated MapSummary maps = 2;  // 地图列表摘要
+}
+
+// 玩家实时移动输入请求
+message MapMoveReq {
+  float x = 1;       // 客户端当前坐标 X
+  float y = 2;       // 客户端当前坐标 Y
+  float dirX = 3;    // 期望移动方向向量 X（-1..1，0 表示停步）
+  float dirY = 4;    // 期望移动方向向量 Y（-1..1，0 表示停步）
+  float facing = 5;  // 角色朝向弧度
+}
+message MapMoveResp {
+  ErrorCode code = 1; // 错误码
+  float x = 2;        // 服务端权威校验后坐标 X
+  float y = 3;        // 服务端权威校验后坐标 Y
+}
+
+// 释放 GAS 技能请求
+message MapCastAbilityReq {
+  int32 abilityId = 1;      // 技能 ID（连击技能传槽位基础技能 ID，开关技重复发送即关停）
+  int32 targetEntityId = 2; // 可选锁定目标实体 ID
+  float aimX = 3;           // 鼠标/瞄准落点 X（像素）
+  float aimY = 4;           // 鼠标/瞄准落点 Y（像素）
+  float dirX = 5;           // 施法方向单位向量 X
+  float dirY = 6;           // 施法方向单位向量 Y
+}
+message MapCastAbilityResp {
+  ErrorCode code = 1;            // 错误码
+  AbilityRuntimeInfo runtime = 2;// 该技能最新运行态（冷却/充能/连击段/开关态）
+}
+
+// 主动取消当前正在施放/前摇中的技能请求
+message MapCancelAbilityReq {
+}
+message MapCancelAbilityResp {
+  ErrorCode code = 1; // 错误码
+}
+
+// 阵亡复活请求
+message MapRespawnReq {
+  bool backToCity = 1; // true=回圣光主城满血复活，false=当前地图出生点复活
+}
+message MapRespawnResp {
+  ErrorCode code = 1; // 错误码
+  int32 mapId = 2;    // 复活后所在地图 ID
+  float x = 3;        // 复活坐标 X
+  float y = 4;        // 复活坐标 Y
+  int32 hp = 5;       // 复活后生命值
+  int32 mp = 6;       // 复活后法力值
+}
+
+// 竞技场/私人房一键召唤或清理 AI 英雄陪练与野怪请求
+message MapSpawnUnitReq {
+  string action = 1;  // 操作：spawn_ai_hero / spawn_monster / clear_ai / reset_monsters
+  int32 configId = 2; // AI 英雄为 heroId(1..6)，野怪为 monsterId(1..4)
+  int32 camp = 3;     // 阵营（0自动敌对 1红队 2蓝队）
+  float x = 4;        // 可选生成坐标 X（0 则在玩家附近生成）
+  float y = 5;        // 可选生成坐标 Y
+}
+message MapSpawnUnitResp {
+  ErrorCode code = 1;    // 错误码
+  int32 entityId = 2;    // 新生成实体 ID（清理操作为 0）
+  int32 affectedCnt = 3; // 本次影响单位数
+}
+
+// 切换 PVP 阵营请求（用于竞技场/私人房组队或互殴）
+message MapTogglePvpCampReq {
+  int32 camp = 1; // 0=自由混战(全员敌对) 1=红队 2=蓝队
+}
+message MapTogglePvpCampResp {
+  ErrorCode code = 1; // 错误码
+  int32 camp = 2;     // 切换后的阵营
+}
+
+// 订阅/取消订阅某实体的 GAS 调试面板实时帧请求
+message MapGasDebugSubReq {
+  int32 targetEntityId = 1; // 目标实体 ID（0 表示关闭调试订阅）
+}
+message MapGasDebugSubResp {
+  ErrorCode code = 1;      // 错误码
+  GasDebugSnapshot snap = 2;// 立即返回首帧调试快照
+}
+
+// 地图频道自由聊天请求
+message MapChatReq {
+  string content = 1; // 聊天文本
+}
+message MapChatResp {
+  ErrorCode code = 1; // 错误码
+}
+
+// 实体新增/更新/移除广播推送
+message MapEntityChangePush {
+  repeated MapEntityInfo addOrUpdate = 1; // 新增或全量刷新的实体列表
+  repeated int32 removeEntityIds = 2;     // 离开地图或销毁的实体 ID 列表
+}
+
+// 实体高频位置移动同步推送（20Hz 批量合并）
+message MapMovePush {
+  repeated EntityMoveState moves = 1; // 发生位移的实体列表
+}
+
+// 己方技能冷却/充能/连击窗口/开关动态图标状态同步推送
+message MapAbilityStatePush {
+  repeated AbilityRuntimeInfo abilities = 1; // 发生变化的技能运行态列表
+}
+
+// 伤害/治疗/护盾吸收/暴击/免疫/反伤/毒转燃 命中事件广播推送
+message MapCombatHitPush {
+  repeated CombatHitEvent hits = 1; // 本帧战斗结算命中事件列表
+}
+
+// GAS GameplayCue 表现事件广播推送（彻底逻辑与表现分离）
+message MapCuePush {
+  repeated GameplayCueEvent cues = 1; // 本帧 Cue 表现事件列表
+}
+
+// 投射物载具生命周期与轨迹同步推送
+message MapProjectilePush {
+  repeated MapProjectileInfo spawned = 1; // 新生成投射物列表
+  repeated MapProjectileInfo updated = 2; // 追踪/转向位置更新列表
+  repeated int32 destroyedIds = 3;        // 命中或超时销毁的投射物 ID 列表
+}
+
+// 魔法场与陷阱载具生命周期同步推送
+message MapMagicFieldPush {
+  repeated MapMagicFieldInfo spawned = 1; // 新生成魔法场/陷阱列表
+  repeated int32 triggeredIds = 2;        // 触发/引爆闪烁提示的场 ID 列表
+  repeated int32 destroyedIds = 3;        // 到期或引爆销毁的场 ID 列表
+}
+
+// 实体 Buff/Debuff 状态变化增量推送
+message MapStatusChangePush {
+  int32 entityId = 1;                 // 目标实体 ID
+  repeated MapStatusInfo statuses = 2;// 该实体最新可见状态全集（简洁不丢包）
+}
+
+// 实体层级 Tag 列表变更推送
+message MapTagChangePush {
+  int32 entityId = 1;       // 目标实体 ID
+  repeated string tags = 2; // 当前直接持有的标签 ID 列表
+}
+
+// 实体血/蓝/护盾/移速/等级/职业变更推送
+message MapEntityStatPush {
+  repeated EntityStatDelta deltas = 1; // 发生属性数值变化的实体列表
+}
+
+// 服务端通知客户端切图或跨服迁移推送
+message MapSwitchPush {
+  int32 mapId = 1;          // 新地图 ID
+  string mapKey = 2;        // 新 MapActor 键
+  string reason = 3;        // 切图原因提示
+  bool isCross = 4;         // 是否跨服地图
+  bool needTransfer = 5;    // true 表示需要跨节点切服重连
+  string targetWsUrl = 6;   // 目标同构节点 WS 地址
+  string transferToken = 7; // 短期直连切服票据
+}
+
+// 定向发送给开启调试面板玩家的 GAS 深度调试快照
+message MapGasDebugPush {
+  GasDebugSnapshot snap = 1; // 实时 GAS 内部状态快照
+}
+
+// 地图聊天广播推送
+message MapChatPush {
+  int64 senderPlayerId = 1; // 发送者玩家 ID
+  string senderName = 2;    // 发送者昵称
+  int32 senderHeroId = 3;   // 发送者英雄 ID
+  string content = 4;       // 聊天正文
+  int64 sentAtMs = 5;       // 发送时间戳
+}
+
+//////////下面是一些结构//////////
+
+// 场景实体类型枚举
+enum MapEntityType {
+  ENTITY_TYPE_UNKNOWN = 0; // 未知
+  ENTITY_TYPE_PLAYER = 1;  // 真人玩家英雄
+  ENTITY_TYPE_AI_HERO = 2; // AI 英雄陪练（挂载完整 GAS 6 技能）
+  ENTITY_TYPE_MONSTER = 3; // 野外怪物与精英首领（挂载 GAS 技能）
+}
+
+// 地图摘要条目（用于世界地图列表与私人房浏览）
+message MapSummary {
+  int32 mapId = 1;       // 地图模板 ID
+  string mapKey = 2;     // MapActor 唯一键
+  string name = 3;       // 地图/房间名
+  bool isPrivate = 4;    // 是否私人房
+  bool allowPvp = 5;     // 是否允许 PVP
+  int32 playerCount = 6; // 当前在线玩家数
+  int32 aiCount = 7;     // 当前 AI 英雄数
+  int32 monsterCount = 8;// 当前野怪数
+  bool isCross = 9;      // 是否跨服地图
+}
+
+// 场景内实体完整快照
+message MapEntityInfo {
+  int32 entityId = 1;                // 场景内唯一实体 ID
+  MapEntityType entityType = 2;      // 实体类型
+  int64 playerId = 3;                // 真人玩家 ID（非玩家为 0）
+  int32 heroId = 4;                  // 英雄职业 ID（1..6，野怪为 0）
+  int32 monsterId = 5;               // 野怪配置 ID（仅野怪有效）
+  string name = 6;                   // 显示名称
+  int32 level = 7;                   // 当前等级
+  int32 camp = 8;                    // 阵营（0自由敌对 1红队 2蓝队 99野怪）
+  float x = 9;                       // 坐标 X
+  float y = 10;                      // 坐标 Y
+  float facing = 11;                 // 朝向弧度
+  int32 hp = 12;                     // 当前生命
+  int32 hpMax = 13;                  // 最大生命
+  int32 mp = 14;                     // 当前法力
+  int32 mpMax = 15;                  // 最大法力
+  int32 shield = 16;                 // 当前吸收护盾总值
+  int32 shieldMax = 17;              // 当前护盾上限
+  int32 moveSpeed = 18;              // 当前移速（px/s）
+  bool alive = 19;                   // 是否存活
+  int64 respawnReadyMs = 20;         // 阵亡复活就绪时间戳
+  repeated string tags = 21;         // 当前持有的直接 Tag ID 列表
+  repeated MapStatusInfo statuses = 22; // 当前激活的 Status 列表
+  bool isBoss = 23;                  // 是否精英首领
+}
+
+// 单实体位置增量
+message EntityMoveState {
+  int32 entityId = 1; // 实体 ID
+  float x = 2;        // 坐标 X
+  float y = 3;        // 坐标 Y
+  float facing = 4;   // 朝向弧度
+  bool moving = 5;    // 是否处于移动中
+}
+
+// 单实体数值变化增量
+message EntityStatDelta {
+  int32 entityId = 1;  // 实体 ID
+  int32 heroId = 2;    // 英雄 ID
+  int32 level = 3;     // 等级
+  int32 camp = 4;      // 阵营
+  int32 hp = 5;        // 当前生命
+  int32 hpMax = 6;     // 最大生命
+  int32 mp = 7;        // 当前法力
+  int32 mpMax = 8;     // 最大法力
+  int32 shield = 9;    // 当前护盾
+  int32 shieldMax = 10;// 护盾上限
+  int32 moveSpeed = 11;// 移速
+  bool alive = 12;     // 是否存活
+  int64 respawnReadyMs = 13; // 复活就绪时间戳
+}
+
+// 单个 GAS Status 运行态快照
+message MapStatusInfo {
+  int32 statusId = 1;   // StatusConfig ID
+  string code = 2;      // 代号
+  string name = 3;      // 显示名
+  string category = 4;  // BUFF / DEBUFF / CONTROL / PASSIVE / AURA
+  int32 stacks = 5;     // 当前层数
+  int64 remainMs = 6;   // 剩余毫秒（-1 表示永久/开关）
+  int64 durationMs = 7; // 总持续毫秒（用于绘制倒计时扇形）
+  int32 sourceEntityId = 8; // 施加者实体 ID
+}
+
+// 单个 GAS 技能运行态信息
+message AbilityRuntimeInfo {
+  int32 abilityId = 1;          // 当前槽位实际技能 ID（天赋替换后为新 ID）
+  int32 slot = 2;               // 槽位（1..6）
+  int64 cdEndMs = 3;            // 冷却结束时间戳（0 表示就绪）
+  int32 cdTotalMs = 4;          // 本次冷却总时长（毫秒）
+  int32 charges = 5;            // 当前剩余充能数
+  int32 maxCharges = 6;         // 最大充能数
+  int64 chargeRecoverEndMs = 7; // 下层充能恢复时间戳
+  int32 comboStage = 8;         // 连击技能当前下一段（0/1/2）
+  int64 comboExpireMs = 9;      // 连击窗口失效时间戳
+  bool toggleActive = 10;       // 开关/献祭技能当前是否处于激活态（驱动 DynamicIcon）
+  bool isCasting = 11;          // 是否正在执行行为树
+}
+
+// 战斗命中结果条目
+message CombatHitEvent {
+  int32 sourceEntityId = 1; // 来源实体 ID
+  int32 targetEntityId = 2; // 目标实体 ID
+  int32 abilityId = 3;      // 触发技能 ID（周期 Buff 跳伤为 0）
+  int32 value = 4;          // 伤害或治疗数值
+  bool isHeal = 5;          // true=治疗 false=伤害
+  bool isCrit = 6;          // 是否暴击
+  bool isImmune = 7;        // 是否被无敌/霸体免疫
+  bool isReflect = 8;       // 是否反伤
+  int32 absorbed = 9;       // 护盾吸收值
+  int32 lifesteal = 10;     // 吸血回复值
+  string damageType = 11;   // PHYS / MAGIC / TRUE
+  bool killed = 12;         // 是否击杀目标
+  string label = 13;        // 特殊飘字标签（如 "碎冰!" / "毒转燃!" / "撞墙眩晕!" / "不屈!"）
+}
+
+// GAS GameplayCue 表现事件
+message GameplayCueEvent {
+  string cueId = 1;         // Cue 表现标识（如 cue_fire_explosion / cue_slash_red）
+  int32 sourceEntityId = 2; // 施法者实体 ID
+  int32 targetEntityId = 3; // 目标实体 ID（可为 0）
+  float x = 4;              // 表现坐标 X
+  float y = 5;              // 表现坐标 Y
+  float toX = 6;            // 终点/方向点 X（链式弹射/位移/直线用）
+  float toY = 7;            // 终点/方向点 Y
+  float radius = 8;         // 范围半径
+  float angle = 9;          // 朝向弧度
+  int32 durationMs = 10;    // 表现持续毫秒
+  repeated float chainPoints = 11; // 链式弹射路径点 [x1,y1,x2,y2,...]
+}
+
+// 投射物载具快照
+message MapProjectileInfo {
+  int32 projectileInstanceId = 1; // 运行时唯一投射物 ID
+  int32 configId = 2;             // ProjectileConfig ID
+  int32 ownerEntityId = 3;        // 发射者实体 ID
+  float x = 4;                    // 当前坐标 X
+  float y = 5;                    // 当前坐标 Y
+  float vx = 6;                   // 速度向量 X
+  float vy = 7;                   // 速度向量 Y
+  float radius = 8;               // 碰撞半径
+  string cueId = 9;               // 视觉 Cue ID
+}
+
+// 魔法场与陷阱载具快照
+message MapMagicFieldInfo {
+  int32 fieldInstanceId = 1; // 运行时唯一魔法场 ID
+  int32 configId = 2;        // MagicFieldConfig ID
+  int32 ownerEntityId = 3;   // 施法者实体 ID
+  int32 camp = 4;            // 施法者阵营
+  float x = 5;               // 中心坐标 X
+  float y = 6;               // 中心坐标 Y
+  float radius = 7;          // 作用半径
+  string triggerMode = 8;    // ENTER_EXIT / PERIODIC / TRAP
+  bool armed = 9;            // 陷阱是否已预热完毕
+  int64 expireAtMs = 10;     // 到期时间戳
+  int32 durationMs = 11;     // 总持续时长
+  string cueId = 12;         // 视觉 Cue ID
+}
+
+// GAS 调试抽屉深度快照（对标老李 Panku/Tag/Status/BT 调试）
+message GasDebugSnapshot {
+  int32 entityId = 1;                      // 观测实体 ID
+  string entityName = 2;                   // 实体名
+  int32 heroId = 3;                        // 英雄 ID
+  int32 level = 4;                         // 等级
+  repeated GasAttrDebug attrs = 5;         // 全部一级/二级属性与 Modifier 明细
+  repeated GasTagDebug tags = 6;           // 全部直接 Tag、引用计数与继承父链
+  repeated MapStatusInfo statuses = 7;     // 全部激活状态（含被动与光环）
+  string activeAbilityName = 8;            // 当前正在执行的行为树技能名
+  string activeBtNode = 9;                 // 当前行为树运行节点 ID/名称
+  repeated string recentEvents = 10;       // 最近 12 条 GAS EventBus 事件日志
+}
+
+// 单条属性调试明细
+message GasAttrDebug {
+  string attrId = 1;          // 属性键
+  float baseValue = 2;        // 基础值（含等级 ScalableValue 缩放）
+  float finalValue = 3;       // 经全部 Modifier 结算后的最终值
+  repeated string modifiers = 4; // 生效中的 Modifier 描述（如 "+25% (status:battle_cry)"）
+}
+
+// 单条 Tag 调试明细
+message GasTagDebug {
+  string tagId = 1;           // Tag 键
+  string displayName = 2;     // 中文名
+  int32 refCount = 3;         // 引用计数
+  repeated string parents = 4;// 继承父标签链（如 ["status.debuff", "status"]）
+}

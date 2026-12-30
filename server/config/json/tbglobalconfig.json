@@ -1,0 +1,22 @@
+[
+  {
+    "birthMapId": 1001,
+    "birthPosX": 800,
+    "birthPosY": 600,
+    "initAttrPoints": 10,
+    "initTalentPoints": 3,
+    "maxLevel": 30,
+    "mapTickMs": 50,
+    "respawnDelaySec": 3,
+    "baseMoveSpeed": 260,
+    "defaultCritMultiplierPct": 1750,
+    "maxChainDepth": 4,
+    "privateMapCodeLength": 6,
+    "chatMaxContentLen": 128,
+    "playerSaveIntervalSec": 180,
+    "loginTokenExpireSec": 120,
+    "wsReadTimeoutSec": 30,
+    "wsWriteTimeoutSec": 20,
+    "rpcCallTimeoutSec": 10
+  }
+]

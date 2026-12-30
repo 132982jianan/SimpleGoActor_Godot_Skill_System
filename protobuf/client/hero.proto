@@ -1,0 +1,62 @@
+syntax = "proto3";
+
+package simplegoactor.client;
+
+option go_package = "simplegoactor/server/common/proto/clientpb";
+
+import "client/common.proto";
+import "client/error.proto";
+
+// 拉取角色完整英雄属性、技能与天赋详情请求
+message GetHeroProfileReq {
+}
+message GetHeroProfileResp {
+  ErrorCode code = 1;                // 错误码
+  PlayerBrief brief = 2;             // 角色基础档案
+  AllocatedAttrs allocatedAttrs = 3; // 已分配一级属性点
+  repeated int32 learnedTalents = 4; // 当前英雄已解锁天赋 ID 列表
+  repeated int32 activeAbilities = 5;// 当前英雄运行时实际装配的 6 槽技能 ID（含天赋替换）
+}
+
+// 局内一键切换英雄职业请求
+message SwitchHeroReq {
+  int32 heroId = 1; // 目标英雄 ID（1..6）
+}
+message SwitchHeroResp {
+  ErrorCode code = 1;                // 错误码
+  PlayerBrief brief = 2;             // 更新后的档案
+  repeated int32 learnedTalents = 3; // 目标英雄已解锁天赋 ID 列表
+  repeated int32 activeAbilities = 4;// 目标英雄当前 6 槽技能 ID 列表
+}
+
+// 分配一级属性点请求
+message AllocateAttrReq {
+  string attrId = 1; // 属性键（strength / intelligence / agility / vitality）
+  int32 points = 2;  // 分配点数（正整数）
+}
+message AllocateAttrResp {
+  ErrorCode code = 1;                // 错误码
+  int32 freeAttrPoints = 2;          // 分配后剩余可用属性点
+  AllocatedAttrs allocatedAttrs = 3; // 分配后已加点明细
+}
+
+// 学习天赋修饰器请求
+message LearnTalentReq {
+  int32 talentId = 1; // 天赋配置 ID
+}
+message LearnTalentResp {
+  ErrorCode code = 1;                // 错误码
+  int32 freeTalentPoints = 2;        // 剩余天赋点
+  repeated int32 learnedTalents = 3; // 当前英雄已学天赋列表
+  repeated int32 activeAbilities = 4;// 天赋生效后的技能列表（如替换技能生效）
+}
+
+// 重置当前英雄全部天赋点请求
+message ResetTalentReq {
+}
+message ResetTalentResp {
+  ErrorCode code = 1;                // 错误码
+  int32 freeTalentPoints = 2;        // 返还后剩余天赋点
+  repeated int32 learnedTalents = 3; // 清空后的已学天赋列表
+  repeated int32 activeAbilities = 4;// 恢复后的技能列表
+}

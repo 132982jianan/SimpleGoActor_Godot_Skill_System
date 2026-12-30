@@ -1,0 +1,1649 @@
+[
+  {
+    "id": 1001,
+    "code": "barb_slash_1",
+    "name": "狂怒斩击1段",
+    "effectType": "APPLY_DAMAGE",
+    "targetFaction": "ENEMY",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [
+      "state.invulnerable"
+    ],
+    "subEffectIds": [],
+    "params": [
+      "PHYS",
+      "1100",
+      "15",
+      "0",
+      "0",
+      "80"
+    ],
+    "cueId": "cue_slash_red"
+  },
+  {
+    "id": 1002,
+    "code": "barb_slash_2",
+    "name": "狂怒重劈2段",
+    "effectType": "APPLY_DAMAGE",
+    "targetFaction": "ENEMY",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [
+      "state.invulnerable"
+    ],
+    "subEffectIds": [],
+    "params": [
+      "PHYS",
+      "1450",
+      "25",
+      "100",
+      "100",
+      "100"
+    ],
+    "cueId": "cue_slash_orange"
+  },
+  {
+    "id": 1003,
+    "code": "barb_slash_3",
+    "name": "裂地终结3段",
+    "effectType": "APPLY_DAMAGE",
+    "targetFaction": "ENEMY",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [
+      "state.invulnerable"
+    ],
+    "subEffectIds": [
+      1004
+    ],
+    "params": [
+      "PHYS",
+      "2000",
+      "40",
+      "150",
+      "250",
+      "120"
+    ],
+    "cueId": "cue_slam_red"
+  },
+  {
+    "id": 1004,
+    "code": "barb_knockback_s",
+    "name": "终结小击退",
+    "effectType": "SINGLE_FRAME_MOTION",
+    "targetFaction": "ENEMY",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [
+      "state.invulnerable",
+      "state.super_armor"
+    ],
+    "subEffectIds": [],
+    "params": [
+      "KNOCKBACK",
+      "90",
+      "0"
+    ],
+    "cueId": "cue_hit_spark"
+  },
+  {
+    "id": 1005,
+    "code": "barb_leap_dash",
+    "name": "野蛮跳斩位移",
+    "effectType": "SINGLE_FRAME_MOTION",
+    "targetFaction": "SELF",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [],
+    "subEffectIds": [],
+    "params": [
+      "DASH",
+      "320",
+      "0"
+    ],
+    "cueId": "cue_dash_trail"
+  },
+  {
+    "id": 1006,
+    "code": "barb_leap_dmg",
+    "name": "野蛮跳斩砸地",
+    "effectType": "APPLY_DAMAGE",
+    "targetFaction": "ENEMY",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [
+      "state.invulnerable"
+    ],
+    "subEffectIds": [
+      1007
+    ],
+    "params": [
+      "PHYS",
+      "1400",
+      "30",
+      "0",
+      "0",
+      "0"
+    ],
+    "cueId": "cue_slam_gold"
+  },
+  {
+    "id": 1007,
+    "code": "barb_apply_stun",
+    "name": "附加1.5s眩晕",
+    "effectType": "APPLY_STATUS",
+    "targetFaction": "ENEMY",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [
+      "state.invulnerable",
+      "state.super_armor"
+    ],
+    "subEffectIds": [],
+    "params": [
+      "101",
+      "1"
+    ],
+    "cueId": "cue_stun"
+  },
+  {
+    "id": 1008,
+    "code": "barb_apply_cry",
+    "name": "施加战争怒吼",
+    "effectType": "APPLY_STATUS",
+    "targetFaction": "SELF",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [],
+    "subEffectIds": [],
+    "params": [
+      "102",
+      "1"
+    ],
+    "cueId": "cue_buff_red"
+  },
+  {
+    "id": 1009,
+    "code": "barb_cry_atk",
+    "name": "怒吼物攻+25%",
+    "effectType": "ATTRIBUTE_MODIFIER",
+    "targetFaction": "SELF",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [],
+    "subEffectIds": [],
+    "params": [
+      "phy_attack",
+      "MUL",
+      "250"
+    ],
+    "cueId": ""
+  },
+  {
+    "id": 1010,
+    "code": "barb_cry_spd",
+    "name": "怒吼移速+20%",
+    "effectType": "ATTRIBUTE_MODIFIER",
+    "targetFaction": "SELF",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [],
+    "subEffectIds": [],
+    "params": [
+      "move_speed",
+      "MUL",
+      "200"
+    ],
+    "cueId": ""
+  },
+  {
+    "id": 1011,
+    "code": "barb_shield_dr",
+    "name": "铁壁护盾减伤40%",
+    "effectType": "MODIFY_INCOMING_DAMAGE",
+    "targetFaction": "SELF",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [],
+    "subEffectIds": [],
+    "params": [
+      "400",
+      "0"
+    ],
+    "cueId": "cue_shield_block"
+  },
+  {
+    "id": 1012,
+    "code": "barb_sac_dmg",
+    "name": "献祭灼烧伤害",
+    "effectType": "APPLY_DAMAGE",
+    "targetFaction": "ENEMY",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [
+      "state.invulnerable"
+    ],
+    "subEffectIds": [
+      1013
+    ],
+    "params": [
+      "MAGIC",
+      "650",
+      "12",
+      "0",
+      "0",
+      "0"
+    ],
+    "cueId": "cue_burn_burst"
+  },
+  {
+    "id": 1013,
+    "code": "barb_apply_burn",
+    "name": "附加灼烧状态",
+    "effectType": "APPLY_STATUS",
+    "targetFaction": "ENEMY",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [
+      "state.invulnerable"
+    ],
+    "subEffectIds": [],
+    "params": [
+      "201",
+      "1"
+    ],
+    "cueId": ""
+  },
+  {
+    "id": 1014,
+    "code": "barb_passive_vit",
+    "name": "不屈耐力+12",
+    "effectType": "ATTRIBUTE_MODIFIER",
+    "targetFaction": "SELF",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [],
+    "subEffectIds": [],
+    "params": [
+      "vitality",
+      "ADD",
+      "12"
+    ],
+    "cueId": ""
+  },
+  {
+    "id": 1015,
+    "code": "barb_passive_dr",
+    "name": "濒死受击减伤20%",
+    "effectType": "MODIFY_INCOMING_DAMAGE",
+    "targetFaction": "SELF",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [],
+    "subEffectIds": [],
+    "params": [
+      "200",
+      "0"
+    ],
+    "cueId": ""
+  },
+  {
+    "id": 1016,
+    "code": "barb_axe_evolve",
+    "name": "狂斧强化重斩",
+    "effectType": "APPLY_DAMAGE",
+    "targetFaction": "ENEMY",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [
+      "state.invulnerable"
+    ],
+    "subEffectIds": [
+      1004
+    ],
+    "params": [
+      "PHYS",
+      "1900",
+      "45",
+      "200",
+      "200",
+      "120"
+    ],
+    "cueId": "cue_slam_red"
+  },
+  {
+    "id": 2001,
+    "code": "mage_fireball_dmg",
+    "name": "火球术命中伤害",
+    "effectType": "APPLY_DAMAGE",
+    "targetFaction": "ENEMY",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [
+      "state.invulnerable"
+    ],
+    "subEffectIds": [
+      2002,
+      2012
+    ],
+    "params": [
+      "MAGIC",
+      "1450",
+      "28",
+      "0",
+      "0",
+      "0"
+    ],
+    "cueId": "cue_fire_explosion"
+  },
+  {
+    "id": 2002,
+    "code": "mage_apply_burn",
+    "name": "附加灼烧叠层",
+    "effectType": "APPLY_STATUS",
+    "targetFaction": "ENEMY",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [
+      "state.invulnerable"
+    ],
+    "subEffectIds": [],
+    "params": [
+      "201",
+      "1"
+    ],
+    "cueId": ""
+  },
+  {
+    "id": 2003,
+    "code": "mage_burn_tick",
+    "name": "灼烧周期跳伤",
+    "effectType": "APPLY_DAMAGE",
+    "targetFaction": "ENEMY",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [
+      "state.invulnerable"
+    ],
+    "subEffectIds": [],
+    "params": [
+      "MAGIC",
+      "320",
+      "8",
+      "0",
+      "0",
+      "0"
+    ],
+    "cueId": "cue_burn_tick"
+  },
+  {
+    "id": 2004,
+    "code": "mage_arcane_dmg",
+    "name": "奥术飞弹伤害",
+    "effectType": "APPLY_DAMAGE",
+    "targetFaction": "ENEMY",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [
+      "state.invulnerable"
+    ],
+    "subEffectIds": [],
+    "params": [
+      "MAGIC",
+      "720",
+      "14",
+      "100",
+      "0",
+      "0"
+    ],
+    "cueId": "cue_arcane_hit"
+  },
+  {
+    "id": 2005,
+    "code": "mage_storm_tick",
+    "name": "烈焰风暴跳伤",
+    "effectType": "APPLY_DAMAGE",
+    "targetFaction": "ENEMY",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [
+      "state.invulnerable"
+    ],
+    "subEffectIds": [
+      2002
+    ],
+    "params": [
+      "MAGIC",
+      "600",
+      "15",
+      "0",
+      "0",
+      "0"
+    ],
+    "cueId": "cue_fire_tick"
+  },
+  {
+    "id": 2006,
+    "code": "mage_nova_dmg",
+    "name": "冰霜新星伤害",
+    "effectType": "APPLY_DAMAGE",
+    "targetFaction": "ENEMY",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [
+      "state.invulnerable"
+    ],
+    "subEffectIds": [
+      2007,
+      2008
+    ],
+    "params": [
+      "MAGIC",
+      "1150",
+      "22",
+      "0",
+      "0",
+      "0"
+    ],
+    "cueId": "cue_frost_nova"
+  },
+  {
+    "id": 2007,
+    "code": "mage_shatter_combo",
+    "name": "碎冰连携额外暴伤",
+    "effectType": "APPLY_DAMAGE",
+    "targetFaction": "ENEMY",
+    "targetRequiredTags": [
+      "status.freeze"
+    ],
+    "targetBlockedTags": [
+      "state.invulnerable"
+    ],
+    "subEffectIds": [],
+    "params": [
+      "MAGIC",
+      "1800",
+      "40",
+      "200",
+      "500",
+      "0"
+    ],
+    "cueId": "cue_shatter_burst"
+  },
+  {
+    "id": 2008,
+    "code": "mage_apply_freeze",
+    "name": "附加冰冻定身",
+    "effectType": "APPLY_STATUS",
+    "targetFaction": "ENEMY",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [
+      "state.invulnerable",
+      "state.super_armor"
+    ],
+    "subEffectIds": [],
+    "params": [
+      "202",
+      "1"
+    ],
+    "cueId": "cue_freeze"
+  },
+  {
+    "id": 2009,
+    "code": "mage_blink",
+    "name": "奥术闪现位移",
+    "effectType": "SINGLE_FRAME_MOTION",
+    "targetFaction": "SELF",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [],
+    "subEffectIds": [
+      2013
+    ],
+    "params": [
+      "BLINK",
+      "280",
+      "0"
+    ],
+    "cueId": "cue_blink_arcane"
+  },
+  {
+    "id": 2010,
+    "code": "mage_passive_int",
+    "name": "元素共鸣智力+15%",
+    "effectType": "ATTRIBUTE_MODIFIER",
+    "targetFaction": "SELF",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [],
+    "subEffectIds": [],
+    "params": [
+      "intelligence",
+      "MUL",
+      "150"
+    ],
+    "cueId": ""
+  },
+  {
+    "id": 2011,
+    "code": "mage_passive_cdr",
+    "name": "元素共鸣冷却-10%",
+    "effectType": "ATTRIBUTE_MODIFIER",
+    "targetFaction": "SELF",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [],
+    "subEffectIds": [],
+    "params": [
+      "cdr_pct",
+      "ADD",
+      "100"
+    ],
+    "cueId": ""
+  },
+  {
+    "id": 2012,
+    "code": "mage_icefire_bonus",
+    "name": "冰火交融额外伤害",
+    "effectType": "APPLY_DAMAGE",
+    "targetFaction": "ENEMY",
+    "targetRequiredTags": [
+      "status.freeze"
+    ],
+    "targetBlockedTags": [
+      "state.invulnerable"
+    ],
+    "subEffectIds": [],
+    "params": [
+      "MAGIC",
+      "900",
+      "25",
+      "0",
+      "0",
+      "0"
+    ],
+    "cueId": "cue_fire_explosion"
+  },
+  {
+    "id": 2013,
+    "code": "mage_blink_unroot",
+    "name": "闪现解除定身",
+    "effectType": "DISPEL_STATUS",
+    "targetFaction": "SELF",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [],
+    "subEffectIds": [],
+    "params": [
+      "state.rooted",
+      "2"
+    ],
+    "cueId": ""
+  },
+  {
+    "id": 2014,
+    "code": "mage_talent_spawn_field",
+    "name": "爆裂火球生成火海",
+    "effectType": "SPAWN_MAGIC_FIELD",
+    "targetFaction": "SELF",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [],
+    "subEffectIds": [],
+    "params": [
+      "202"
+    ],
+    "cueId": "cue_fire_explosion"
+  },
+  {
+    "id": 3001,
+    "code": "ass_stab_1",
+    "name": "影刃连刺1段",
+    "effectType": "APPLY_DAMAGE",
+    "targetFaction": "ENEMY",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [
+      "state.invulnerable"
+    ],
+    "subEffectIds": [
+      3004
+    ],
+    "params": [
+      "PHYS",
+      "950",
+      "14",
+      "0",
+      "100",
+      "0"
+    ],
+    "cueId": "cue_slash_green"
+  },
+  {
+    "id": 3002,
+    "code": "ass_stab_2",
+    "name": "影刃连刺2段",
+    "effectType": "APPLY_DAMAGE",
+    "targetFaction": "ENEMY",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [
+      "state.invulnerable"
+    ],
+    "subEffectIds": [
+      3004
+    ],
+    "params": [
+      "PHYS",
+      "1150",
+      "18",
+      "0",
+      "150",
+      "0"
+    ],
+    "cueId": "cue_slash_green"
+  },
+  {
+    "id": 3003,
+    "code": "ass_stab_3",
+    "name": "影刃终结3段",
+    "effectType": "APPLY_DAMAGE",
+    "targetFaction": "ENEMY",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [
+      "state.invulnerable"
+    ],
+    "subEffectIds": [
+      3005
+    ],
+    "params": [
+      "PHYS",
+      "1650",
+      "28",
+      "150",
+      "250",
+      "0"
+    ],
+    "cueId": "cue_slash_purple"
+  },
+  {
+    "id": 3004,
+    "code": "ass_apply_poison_1",
+    "name": "附加1层剧毒",
+    "effectType": "APPLY_STATUS",
+    "targetFaction": "ENEMY",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [
+      "state.invulnerable"
+    ],
+    "subEffectIds": [],
+    "params": [
+      "301",
+      "1"
+    ],
+    "cueId": ""
+  },
+  {
+    "id": 3005,
+    "code": "ass_apply_poison_2",
+    "name": "附加2层剧毒",
+    "effectType": "APPLY_STATUS",
+    "targetFaction": "ENEMY",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [
+      "state.invulnerable"
+    ],
+    "subEffectIds": [],
+    "params": [
+      "301",
+      "2"
+    ],
+    "cueId": ""
+  },
+  {
+    "id": 3006,
+    "code": "ass_poison_tick",
+    "name": "剧毒周期真伤",
+    "effectType": "APPLY_DAMAGE",
+    "targetFaction": "ENEMY",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [
+      "state.invulnerable"
+    ],
+    "subEffectIds": [],
+    "params": [
+      "TRUE",
+      "240",
+      "6",
+      "0",
+      "0",
+      "0"
+    ],
+    "cueId": "cue_poison_tick"
+  },
+  {
+    "id": 3007,
+    "code": "ass_dart_dmg",
+    "name": "淬毒飞镖伤害",
+    "effectType": "APPLY_DAMAGE",
+    "targetFaction": "ENEMY",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [
+      "state.invulnerable"
+    ],
+    "subEffectIds": [
+      3005
+    ],
+    "params": [
+      "PHYS",
+      "900",
+      "16",
+      "100",
+      "0",
+      "0"
+    ],
+    "cueId": "cue_poison_hit"
+  },
+  {
+    "id": 3008,
+    "code": "ass_poison_to_burn",
+    "name": "毒转燃并引爆",
+    "effectType": "STATUS_TRANSFORM",
+    "targetFaction": "ENEMY",
+    "targetRequiredTags": [
+      "status.poison"
+    ],
+    "targetBlockedTags": [
+      "state.invulnerable"
+    ],
+    "subEffectIds": [],
+    "params": [
+      "301",
+      "201",
+      "850"
+    ],
+    "cueId": "cue_poison_burn_boom"
+  },
+  {
+    "id": 3009,
+    "code": "ass_smoke_blind",
+    "name": "烟雾致盲减速",
+    "effectType": "APPLY_STATUS",
+    "targetFaction": "ENEMY",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [
+      "state.invulnerable"
+    ],
+    "subEffectIds": [],
+    "params": [
+      "302",
+      "1"
+    ],
+    "cueId": ""
+  },
+  {
+    "id": 3010,
+    "code": "ass_blind_slow",
+    "name": "烟雾移速-40%",
+    "effectType": "ATTRIBUTE_MODIFIER",
+    "targetFaction": "SELF",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [],
+    "subEffectIds": [],
+    "params": [
+      "move_speed",
+      "MUL",
+      "-400"
+    ],
+    "cueId": ""
+  },
+  {
+    "id": 3011,
+    "code": "ass_shadow_step",
+    "name": "暗影瞬步背刺",
+    "effectType": "SINGLE_FRAME_MOTION",
+    "targetFaction": "SELF",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [],
+    "subEffectIds": [
+      3012
+    ],
+    "params": [
+      "BEHIND_TARGET",
+      "340",
+      "0"
+    ],
+    "cueId": "cue_shadow_blink"
+  },
+  {
+    "id": 3012,
+    "code": "ass_step_invuln",
+    "name": "暗影步1.2s无敌",
+    "effectType": "APPLY_STATUS",
+    "targetFaction": "SELF",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [],
+    "subEffectIds": [],
+    "params": [
+      "303",
+      "1"
+    ],
+    "cueId": "cue_invuln"
+  },
+  {
+    "id": 3013,
+    "code": "ass_crit_mana",
+    "name": "暴击回蓝10点",
+    "effectType": "MODIFY_VITAL",
+    "targetFaction": "SELF",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [],
+    "subEffectIds": [],
+    "params": [
+      "mana",
+      "FLAT",
+      "10"
+    ],
+    "cueId": ""
+  },
+  {
+    "id": 3014,
+    "code": "ass_passive_agi",
+    "name": "致命敏捷+15",
+    "effectType": "ATTRIBUTE_MODIFIER",
+    "targetFaction": "SELF",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [],
+    "subEffectIds": [],
+    "params": [
+      "agility",
+      "ADD",
+      "15"
+    ],
+    "cueId": ""
+  },
+  {
+    "id": 4001,
+    "code": "priest_bolt_dmg",
+    "name": "圣光弹敌伤",
+    "effectType": "APPLY_DAMAGE",
+    "targetFaction": "ENEMY",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [
+      "state.invulnerable"
+    ],
+    "subEffectIds": [],
+    "params": [
+      "MAGIC",
+      "1150",
+      "20",
+      "0",
+      "0",
+      "0"
+    ],
+    "cueId": "cue_holy_hit"
+  },
+  {
+    "id": 4002,
+    "code": "priest_bolt_heal",
+    "name": "圣光弹友疗",
+    "effectType": "MODIFY_VITAL",
+    "targetFaction": "ALLY",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [],
+    "subEffectIds": [],
+    "params": [
+      "health",
+      "ATTACK_PCT",
+      "1100"
+    ],
+    "cueId": "cue_heal_burst"
+  },
+  {
+    "id": 4003,
+    "code": "priest_apply_hot",
+    "name": "施加神圣庇护",
+    "effectType": "APPLY_STATUS",
+    "targetFaction": "ALLY",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [],
+    "subEffectIds": [],
+    "params": [
+      "401",
+      "1"
+    ],
+    "cueId": "cue_heal_burst"
+  },
+  {
+    "id": 4004,
+    "code": "priest_hot_tick",
+    "name": "神圣庇护跳疗",
+    "effectType": "MODIFY_VITAL",
+    "targetFaction": "SELF",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [],
+    "subEffectIds": [],
+    "params": [
+      "health",
+      "ATTACK_PCT",
+      "450"
+    ],
+    "cueId": "cue_heal_tick"
+  },
+  {
+    "id": 4005,
+    "code": "priest_hot_shield",
+    "name": "神圣庇护护盾",
+    "effectType": "ADD_SHIELD",
+    "targetFaction": "SELF",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [],
+    "subEffectIds": [],
+    "params": [
+      "60",
+      "150",
+      "800"
+    ],
+    "cueId": "cue_shield_gold"
+  },
+  {
+    "id": 4006,
+    "code": "priest_dispel_debuff",
+    "name": "按父标签驱散debuff",
+    "effectType": "DISPEL_STATUS",
+    "targetFaction": "ALLY",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [],
+    "subEffectIds": [],
+    "params": [
+      "status.debuff",
+      "8"
+    ],
+    "cueId": "cue_purify"
+  },
+  {
+    "id": 4007,
+    "code": "priest_smite_dmg",
+    "name": "惩戒圣雷伤害",
+    "effectType": "APPLY_DAMAGE",
+    "targetFaction": "ENEMY",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [
+      "state.invulnerable"
+    ],
+    "subEffectIds": [
+      4008
+    ],
+    "params": [
+      "MAGIC",
+      "900",
+      "20",
+      "0",
+      "0",
+      "0"
+    ],
+    "cueId": "cue_holy_smite"
+  },
+  {
+    "id": 4008,
+    "code": "priest_apply_root",
+    "name": "附加1.2s定身",
+    "effectType": "APPLY_STATUS",
+    "targetFaction": "ENEMY",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [
+      "state.invulnerable",
+      "state.super_armor"
+    ],
+    "subEffectIds": [],
+    "params": [
+      "402",
+      "1"
+    ],
+    "cueId": "cue_root"
+  },
+  {
+    "id": 4009,
+    "code": "priest_apply_invuln",
+    "name": "施加3s圣盾无敌",
+    "effectType": "APPLY_STATUS",
+    "targetFaction": "SELF",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [],
+    "subEffectIds": [],
+    "params": [
+      "403",
+      "1"
+    ],
+    "cueId": "cue_invuln_gold"
+  },
+  {
+    "id": 4010,
+    "code": "priest_grace_heal",
+    "name": "神圣恩典瞬回15%",
+    "effectType": "MODIFY_VITAL",
+    "targetFaction": "SELF",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [],
+    "subEffectIds": [],
+    "params": [
+      "health",
+      "MAX_PCT",
+      "150"
+    ],
+    "cueId": "cue_heal_burst"
+  },
+  {
+    "id": 4011,
+    "code": "priest_purify_heal",
+    "name": "天赋净化回血12%",
+    "effectType": "MODIFY_VITAL",
+    "targetFaction": "ALLY",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [],
+    "subEffectIds": [],
+    "params": [
+      "health",
+      "MAX_PCT",
+      "120"
+    ],
+    "cueId": "cue_heal_burst"
+  },
+  {
+    "id": 5001,
+    "code": "ranger_pierce_dmg",
+    "name": "穿云箭破甲伤害",
+    "effectType": "APPLY_DAMAGE",
+    "targetFaction": "ENEMY",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [
+      "state.invulnerable"
+    ],
+    "subEffectIds": [],
+    "params": [
+      "PHYS",
+      "1300",
+      "22",
+      "350",
+      "100",
+      "0"
+    ],
+    "cueId": "cue_arrow_hit"
+  },
+  {
+    "id": 5002,
+    "code": "ranger_kb_dmg",
+    "name": "震退射击伤害",
+    "effectType": "APPLY_DAMAGE",
+    "targetFaction": "ENEMY",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [
+      "state.invulnerable"
+    ],
+    "subEffectIds": [
+      5003
+    ],
+    "params": [
+      "PHYS",
+      "1050",
+      "18",
+      "0",
+      "0",
+      "0"
+    ],
+    "cueId": "cue_wind_blast"
+  },
+  {
+    "id": 5003,
+    "code": "ranger_knockback",
+    "name": "震退160px撞墙晕",
+    "effectType": "SINGLE_FRAME_MOTION",
+    "targetFaction": "ENEMY",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [
+      "state.invulnerable",
+      "state.super_armor"
+    ],
+    "subEffectIds": [],
+    "params": [
+      "KNOCKBACK",
+      "160",
+      "101"
+    ],
+    "cueId": "cue_hit_spark"
+  },
+  {
+    "id": 5004,
+    "code": "ranger_trap_boom",
+    "name": "冰霜陷阱引爆",
+    "effectType": "APPLY_DAMAGE",
+    "targetFaction": "ENEMY",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [
+      "state.invulnerable"
+    ],
+    "subEffectIds": [
+      5005,
+      5006
+    ],
+    "params": [
+      "MAGIC",
+      "1350",
+      "30",
+      "0",
+      "0",
+      "0"
+    ],
+    "cueId": "cue_frost_nova"
+  },
+  {
+    "id": 5005,
+    "code": "ranger_trap_root",
+    "name": "陷阱2s定身",
+    "effectType": "APPLY_STATUS",
+    "targetFaction": "ENEMY",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [
+      "state.invulnerable",
+      "state.super_armor"
+    ],
+    "subEffectIds": [],
+    "params": [
+      "501",
+      "1"
+    ],
+    "cueId": "cue_root"
+  },
+  {
+    "id": 5006,
+    "code": "ranger_trap_grievous",
+    "name": "陷阱重伤-50%治疗",
+    "effectType": "APPLY_STATUS",
+    "targetFaction": "ENEMY",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [
+      "state.invulnerable"
+    ],
+    "subEffectIds": [],
+    "params": [
+      "502",
+      "1"
+    ],
+    "cueId": ""
+  },
+  {
+    "id": 5007,
+    "code": "ranger_chain_dmg",
+    "name": "弹射箭伤害",
+    "effectType": "APPLY_DAMAGE",
+    "targetFaction": "ENEMY",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [
+      "state.invulnerable"
+    ],
+    "subEffectIds": [],
+    "params": [
+      "PHYS",
+      "1150",
+      "20",
+      "150",
+      "100",
+      "0"
+    ],
+    "cueId": "cue_chain_arrow"
+  },
+  {
+    "id": 5008,
+    "code": "ranger_roll_dash",
+    "name": "疾风步翻滚位移",
+    "effectType": "SINGLE_FRAME_MOTION",
+    "targetFaction": "SELF",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [],
+    "subEffectIds": [
+      5009
+    ],
+    "params": [
+      "DASH",
+      "240",
+      "0"
+    ],
+    "cueId": "cue_wind_dash"
+  },
+  {
+    "id": 5009,
+    "code": "ranger_apply_haste",
+    "name": "施加3s移速+35%",
+    "effectType": "APPLY_STATUS",
+    "targetFaction": "SELF",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [],
+    "subEffectIds": [],
+    "params": [
+      "503",
+      "1"
+    ],
+    "cueId": ""
+  },
+  {
+    "id": 5010,
+    "code": "ranger_haste_spd",
+    "name": "疾风移速+35%",
+    "effectType": "ATTRIBUTE_MODIFIER",
+    "targetFaction": "SELF",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [],
+    "subEffectIds": [],
+    "params": [
+      "move_speed",
+      "MUL",
+      "350"
+    ],
+    "cueId": ""
+  },
+  {
+    "id": 5011,
+    "code": "ranger_passive_crit",
+    "name": "鹰眼暴击+15%",
+    "effectType": "ATTRIBUTE_MODIFIER",
+    "targetFaction": "SELF",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [],
+    "subEffectIds": [],
+    "params": [
+      "crit_rate",
+      "ADD",
+      "150"
+    ],
+    "cueId": ""
+  },
+  {
+    "id": 6001,
+    "code": "pala_hammer_dmg",
+    "name": "圣光重锤伤害",
+    "effectType": "APPLY_DAMAGE",
+    "targetFaction": "ENEMY",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [
+      "state.invulnerable"
+    ],
+    "subEffectIds": [
+      6002,
+      6003
+    ],
+    "params": [
+      "PHYS",
+      "1250",
+      "24",
+      "0",
+      "0",
+      "0"
+    ],
+    "cueId": "cue_holy_slam"
+  },
+  {
+    "id": 6002,
+    "code": "pala_hammer_bonus",
+    "name": "对眩晕额外真伤",
+    "effectType": "APPLY_DAMAGE",
+    "targetFaction": "ENEMY",
+    "targetRequiredTags": [
+      "state.stunned"
+    ],
+    "targetBlockedTags": [
+      "state.invulnerable"
+    ],
+    "subEffectIds": [],
+    "params": [
+      "TRUE",
+      "550",
+      "18",
+      "0",
+      "0",
+      "0"
+    ],
+    "cueId": "cue_holy_smite"
+  },
+  {
+    "id": 6003,
+    "code": "pala_hammer_stun",
+    "name": "重锤0.8s眩晕",
+    "effectType": "APPLY_STATUS",
+    "targetFaction": "ENEMY",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [
+      "state.invulnerable",
+      "state.super_armor"
+    ],
+    "subEffectIds": [],
+    "params": [
+      "601",
+      "1"
+    ],
+    "cueId": "cue_stun"
+  },
+  {
+    "id": 6004,
+    "code": "pala_taunt_aoe",
+    "name": "英勇嘲讽4s",
+    "effectType": "TAUNT",
+    "targetFaction": "ENEMY",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [
+      "state.invulnerable",
+      "state.super_armor"
+    ],
+    "subEffectIds": [],
+    "params": [
+      "4000"
+    ],
+    "cueId": "cue_taunt_wave"
+  },
+  {
+    "id": 6005,
+    "code": "pala_super_armor",
+    "name": "施加4s霸体",
+    "effectType": "APPLY_STATUS",
+    "targetFaction": "SELF",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [],
+    "subEffectIds": [],
+    "params": [
+      "602",
+      "1"
+    ],
+    "cueId": "cue_super_armor"
+  },
+  {
+    "id": 6006,
+    "code": "pala_apply_thorns",
+    "name": "施加荆棘圣盾",
+    "effectType": "APPLY_STATUS",
+    "targetFaction": "SELF",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [],
+    "subEffectIds": [],
+    "params": [
+      "603",
+      "1"
+    ],
+    "cueId": "cue_shield_gold"
+  },
+  {
+    "id": 6007,
+    "code": "pala_thorns_shield",
+    "name": "圣盾吸收护盾",
+    "effectType": "ADD_SHIELD",
+    "targetFaction": "SELF",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [],
+    "subEffectIds": [],
+    "params": [
+      "120",
+      "280",
+      "1000"
+    ],
+    "cueId": ""
+  },
+  {
+    "id": 6008,
+    "code": "pala_thorns_reflect",
+    "name": "受击反伤35%",
+    "effectType": "MODIFY_INCOMING_DAMAGE",
+    "targetFaction": "SELF",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [],
+    "subEffectIds": [],
+    "params": [
+      "150",
+      "350"
+    ],
+    "cueId": "cue_reflect_spark"
+  },
+  {
+    "id": 6009,
+    "code": "pala_shield_burst",
+    "name": "圣盾碎裂震爆",
+    "effectType": "APPLY_DAMAGE",
+    "targetFaction": "ENEMY",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [
+      "state.invulnerable"
+    ],
+    "subEffectIds": [],
+    "params": [
+      "MAGIC",
+      "1200",
+      "30",
+      "0",
+      "0",
+      "0"
+    ],
+    "cueId": "cue_holy_burst"
+  },
+  {
+    "id": 6010,
+    "code": "pala_devotion_pulse",
+    "name": "奉献光环扩散",
+    "effectType": "AURA_PULSE",
+    "targetFaction": "SELF",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [],
+    "subEffectIds": [],
+    "params": [
+      "300",
+      "ALLY",
+      "605"
+    ],
+    "cueId": "cue_aura_gold"
+  },
+  {
+    "id": 6011,
+    "code": "pala_devotion_atk",
+    "name": "奉献攻击+15%",
+    "effectType": "ATTRIBUTE_MODIFIER",
+    "targetFaction": "SELF",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [],
+    "subEffectIds": [],
+    "params": [
+      "phy_attack",
+      "MUL",
+      "150"
+    ],
+    "cueId": ""
+  },
+  {
+    "id": 6012,
+    "code": "pala_devotion_def",
+    "name": "奉献防御+25%",
+    "effectType": "ATTRIBUTE_MODIFIER",
+    "targetFaction": "SELF",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [],
+    "subEffectIds": [],
+    "params": [
+      "defense",
+      "MUL",
+      "250"
+    ],
+    "cueId": ""
+  },
+  {
+    "id": 6013,
+    "code": "pala_pull",
+    "name": "审判牵引聚怪",
+    "effectType": "SINGLE_FRAME_MOTION",
+    "targetFaction": "ENEMY",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [
+      "state.invulnerable",
+      "state.super_armor"
+    ],
+    "subEffectIds": [
+      6014,
+      6015
+    ],
+    "params": [
+      "PULL",
+      "220",
+      "0"
+    ],
+    "cueId": "cue_holy_pull"
+  },
+  {
+    "id": 6014,
+    "code": "pala_pull_dmg",
+    "name": "审判伤害",
+    "effectType": "APPLY_DAMAGE",
+    "targetFaction": "ENEMY",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [
+      "state.invulnerable"
+    ],
+    "subEffectIds": [],
+    "params": [
+      "MAGIC",
+      "1100",
+      "24",
+      "0",
+      "0",
+      "0"
+    ],
+    "cueId": "cue_holy_hit"
+  },
+  {
+    "id": 6015,
+    "code": "pala_apply_silence",
+    "name": "附加2s沉默",
+    "effectType": "APPLY_STATUS",
+    "targetFaction": "ENEMY",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [
+      "state.invulnerable",
+      "state.super_armor"
+    ],
+    "subEffectIds": [],
+    "params": [
+      "606",
+      "1"
+    ],
+    "cueId": "cue_silence"
+  },
+  {
+    "id": 6016,
+    "code": "pala_undying_save",
+    "name": "不屈圣契拦截致命",
+    "effectType": "APPLY_STATUS",
+    "targetFaction": "SELF",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [],
+    "subEffectIds": [],
+    "params": [
+      "607",
+      "1"
+    ],
+    "cueId": "cue_invuln_gold"
+  },
+  {
+    "id": 6017,
+    "code": "pala_undying_shield",
+    "name": "不屈圣契35%护盾",
+    "effectType": "ADD_SHIELD",
+    "targetFaction": "SELF",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [],
+    "subEffectIds": [],
+    "params": [
+      "0",
+      "350",
+      "0"
+    ],
+    "cueId": ""
+  },
+  {
+    "id": 9001,
+    "code": "mon_melee_hit",
+    "name": "骷髅挥砍",
+    "effectType": "APPLY_DAMAGE",
+    "targetFaction": "ENEMY",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [
+      "state.invulnerable"
+    ],
+    "subEffectIds": [],
+    "params": [
+      "PHYS",
+      "1000",
+      "10",
+      "0",
+      "0",
+      "0"
+    ],
+    "cueId": "cue_slash_red"
+  },
+  {
+    "id": 9002,
+    "code": "mon_heavy_stun",
+    "name": "骷髅重击",
+    "effectType": "APPLY_DAMAGE",
+    "targetFaction": "ENEMY",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [
+      "state.invulnerable"
+    ],
+    "subEffectIds": [
+      6003
+    ],
+    "params": [
+      "PHYS",
+      "1300",
+      "15",
+      "0",
+      "0",
+      "0"
+    ],
+    "cueId": "cue_slam_red"
+  },
+  {
+    "id": 9003,
+    "code": "mon_fireball",
+    "name": "火焰骷髅火球",
+    "effectType": "APPLY_DAMAGE",
+    "targetFaction": "ENEMY",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [
+      "state.invulnerable"
+    ],
+    "subEffectIds": [
+      2002
+    ],
+    "params": [
+      "MAGIC",
+      "1150",
+      "16",
+      "0",
+      "0",
+      "0"
+    ],
+    "cueId": "cue_fire_explosion"
+  },
+  {
+    "id": 9004,
+    "code": "mon_spider_venom",
+    "name": "毒蛛毒液",
+    "effectType": "APPLY_DAMAGE",
+    "targetFaction": "ENEMY",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [
+      "state.invulnerable"
+    ],
+    "subEffectIds": [
+      3004
+    ],
+    "params": [
+      "MAGIC",
+      "800",
+      "12",
+      "0",
+      "0",
+      "0"
+    ],
+    "cueId": "cue_poison_tick"
+  },
+  {
+    "id": 9005,
+    "code": "boss_fire_nova",
+    "name": "炎魔烈焰新星",
+    "effectType": "APPLY_DAMAGE",
+    "targetFaction": "ENEMY",
+    "targetRequiredTags": [],
+    "targetBlockedTags": [
+      "state.invulnerable"
+    ],
+    "subEffectIds": [
+      2002
+    ],
+    "params": [
+      "MAGIC",
+      "1600",
+      "35",
+      "100",
+      "0",
+      "0"
+    ],
+    "cueId": "cue_fire_explosion"
+  }
+]
